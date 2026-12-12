@@ -1636,9 +1636,11 @@ function closeResearch() {
   document.getElementById('sup-panel').style.display = 'flex';
 }
 function resKey() { return document.getElementById('res-key').value.trim(); }
-function resMsg(t) {
+function resMsg(t, ok) {
   var m = document.getElementById('res-msg');
   m.textContent = t; m.style.display = 'block';
+  m.style.background = ok ? 'rgba(5,150,105,.18)' : 'rgba(220,38,38,.15)';
+  m.style.color = ok ? '#6ee7b7' : '#fca5a5';
 }
 function resQuery() {
   var k = resKey();
@@ -1695,13 +1697,54 @@ function renderResearch(d) {
   document.getElementById('res-recent').innerHTML = recent.length ? recent.map(function(r) {
     var q = String(r.prompt || '').slice(0, 90);
     if (String(r.prompt || '').length > 90) q += '…';
+    var rp = String(r.reply || '');
+    var rpShort = rp.slice(0, 160);
+    var esc = function(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var replyHtml = !rp ? '<div class="q" style="color:rgba(255,255,255,.3);">— لا يوجد رد محفوظ —</div>'
+      : (rp.length > 160
+          ? '<div class="q" style="color:rgba(255,255,255,.6);">💬 ' + esc(rpShort) + '…</div>' +
+            '<details style="margin-top:4px;"><summary style="font-size:11px;color:#67e8f9;cursor:pointer;font-family:Cairo;">عرض الرد كامل</summary>' +
+            '<div class="q" style="color:rgba(255,255,255,.78);white-space:pre-wrap;">' + esc(rp) + '</div></details>'
+          : '<div class="q" style="color:rgba(255,255,255,.6);white-space:pre-wrap;">💬 ' + esc(rp) + '</div>');
     return '<div class="res-turn">' +
       '<div class="who">' + (r.student_name || 'بدون اسم') + ' · ' + (RES_GROUP_NAMES[r.group_id] || r.group_id) + '</div>' +
       '<div class="q">' + q.replace(/</g, '&lt;') + '</div>' +
+      replyHtml +
       '<div class="meta">' + (RES_MODULE_NAMES[r.module_num] || r.module || '—') + ' · ' + resWhen(r.ts_local) + '</div>' +
       '</div>';
   }).join('') : '<div style="font-size:12px;color:rgba(255,255,255,.4);font-family:Cairo;">لا توجد محادثات مسجّلة بعد.</div>';
 }
+var _purgeArm = 0, _purgeTimer = null;
+function resPurge() {
+  var btn = document.getElementById('res-purge');
+  if (!resKey()) { resMsg('أدخل مفتاح التصدير أولاً'); return; }
+  if (!_purgeArm) {
+    _purgeArm = 1;
+    btn.textContent = '⚠️ اضغط مرة أخرى للتأكيد — هيتم مسح كل البيانات';
+    btn.style.background = 'rgba(220,38,38,.4)';
+    _purgeTimer = setTimeout(function() {
+      if (_purgeArm === 1) { _purgeArm = 0; btn.textContent = '🗑 مسح البيانات'; btn.style.background = 'rgba(220,38,38,.15)'; }
+    }, 6000);
+    return;
+  }
+  _purgeArm = 0;
+  if (_purgeTimer) clearTimeout(_purgeTimer);
+  btn.disabled = true;
+  btn.textContent = '… جارٍ المسح';
+  fetch(SLEIPS_API + '/log/purge?key=' + encodeURIComponent(resKey()), { method: 'POST' })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      btn.disabled = false; btn.textContent = '🗑 مسح البيانات'; btn.style.background = 'rgba(220,38,38,.15)';
+      if (!d || d.error) { resMsg(d && d.error === 'forbidden' ? 'مفتاح التصدير غير صحيح' : 'تعذّر مسح البيانات'); return; }
+      resMsg('تم مسح ' + (d.deleted || 0) + ' رسالة. كل الأرقام رجعت صفر.', true);
+      loadResearch();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = '🗑 مسح البيانات'; btn.style.background = 'rgba(220,38,38,.15)';
+      resMsg('تعذّر الاتصال بالخادم');
+    });
+}
+
 function downloadCSV() {
   if (!resKey()) { resMsg('أدخل مفتاح التصدير أولاً'); return; }
   window.open(SLEIPS_API + '/log/export?' + resQuery(), '_blank');
@@ -1803,6 +1846,7 @@ window.onload = function() {
     <button onclick="downloadCSV()" style="width:100%;padding:13px;background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Cairo;margin-top:16px;margin-bottom:8px;">⬇️ تحميل ملف CSV</button>
     <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.7;margin-bottom:14px;text-align:center;">يفتح في Excel مباشرة، ويحترم الفلاتر المختارة. الأعمدة: التاريخ، كود المجموعة، المجموعة، اسم الطالب، الموديول، سؤال الطالب، رد المساعد.</div>
 
+    <button id="res-purge" onclick="resPurge()" style="width:100%;padding:13px;background:rgba(220,38,38,.15);color:#fca5a5;border:1px solid rgba(220,38,38,.4);border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🗑 مسح البيانات</button>
     <button onclick="loadResearch()" style="width:100%;padding:12px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🔄 تحديث الأرقام</button>
     <button onclick="closeResearch()" style="width:100%;padding:12px;background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:10px;font-size:13px;cursor:pointer;font-family:Cairo;">← رجوع للوحة المشرف</button>
   </div>
