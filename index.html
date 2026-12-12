@@ -64,6 +64,41 @@ body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);mi
 .gate-sub{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:24px;line-height:1.8;}
 .gate-inp{width:100%;padding:14px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:16px;color:#fff;text-align:center;letter-spacing:4px;font-family:monospace;outline:none;box-sizing:border-box;text-transform:uppercase;margin-bottom:12px;transition:border-color .2s;}
 .gate-inp:focus{border-color:var(--teal2);}
+.gate-name{width:100%;padding:14px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:15px;color:#fff;text-align:center;font-family:'Cairo';outline:none;box-sizing:border-box;margin-bottom:10px;}
+.gate-note{font-size:11px;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:14px;font-family:'Cairo';}
+.res-wrap{background:#132338;border:1px solid rgba(6,182,212,.25);border-radius:22px;padding:28px 24px;max-width:760px;width:100%;box-shadow:0 28px 70px rgba(0,0,0,.6);max-height:94vh;overflow:auto;}
+.res-tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 8px;text-align:center;}
+.res-tile b{display:block;font-size:22px;font-weight:800;color:#6ee7b7;font-family:'Cairo';line-height:1.2;}
+.res-tile span{font-size:11px;color:rgba(255,255,255,.45);font-family:'Cairo';}
+.res-sec{margin-top:18px;}
+.res-sec-h{font-size:13px;font-weight:800;color:#fff;font-family:'Cairo';margin-bottom:8px;}
+.res-grow{display:grid;grid-template-columns:1.7fr .8fr .8fr .9fr 1.1fr;gap:6px;align-items:center;font-size:12px;color:rgba(255,255,255,.78);background:rgba(255,255,255,.04);border-radius:10px;padding:9px 10px;margin-bottom:6px;font-family:'Cairo';}
+.res-ghead{background:none;padding:0 10px;margin-bottom:4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.38);}
+.res-grow .num{text-align:center;color:#e2e8f0;}
+.res-grow .gname{font-weight:800;color:#fff;line-height:1.5;}
+.res-grow .gcond{display:block;font-size:10px;font-weight:600;color:rgba(255,255,255,.5);margin-top:2px;}
+.cap-low{color:#FCD34D;}
+.cap-high{color:#6ee7b7;}
+.res-mod{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 6px;text-align:center;font-family:'Cairo';}
+.res-mod b{display:block;font-size:19px;font-weight:800;color:#67e8f9;}
+.res-mod span{font-size:10px;color:rgba(255,255,255,.45);}
+.res-turn{background:rgba(255,255,255,.04);border-radius:10px;padding:9px 11px;margin-bottom:6px;font-family:'Cairo';}
+.res-turn .who{font-size:11px;color:#6ee7b7;font-weight:700;}
+.res-turn .q{font-size:12px;color:rgba(255,255,255,.82);line-height:1.6;margin-top:2px;}
+.res-turn .meta{font-size:10px;color:rgba(255,255,255,.35);margin-top:3px;}
+.res-in{width:100%;padding:11px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:10px;font-size:13px;color:#fff;text-align:center;font-family:'Cairo';outline:none;box-sizing:border-box;}
+.gstats{display:none;}
+@media(max-width:560px){
+  .res-wrap{padding:20px 14px;}
+  .res-tile b{font-size:19px;}
+  .res-grow{grid-template-columns:1fr;gap:2px;font-size:11px;}
+  .res-grow .gname{grid-column:1 / -1;font-weight:800;color:#fff;margin-bottom:2px;}
+  .res-grow .num{display:none;}
+  .gstats{display:block;font-size:10px;color:rgba(255,255,255,.55);margin-top:3px;}
+  .res-ghead{display:none;}
+  #res-filters{grid-template-columns:1fr 1fr !important;}
+  #res-filters select{grid-column:1 / -1;}
+}
 .gate-err{display:none;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.3);color:#fca5a5;border-radius:9px;padding:10px;font-size:12px;margin-bottom:12px;line-height:1.7;}
 .gate-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Cairo';margin-bottom:12px;box-shadow:0 6px 20px rgba(14,116,144,.4);}
 .gate-cancel{background:none;border:none;color:rgba(255,255,255,.3);font-size:12px;cursor:pointer;font-family:'Cairo';}
@@ -399,11 +434,14 @@ html,body{overflow-x:hidden;}
   <div class="gate-box">
     <div class="gate-icon">🔐</div>
     <div class="gate-title" id="gate-title">دخول المجموعة</div>
-    <div class="gate-sub" id="gate-sub">أدخل كود المجموعة الذي أرسله لك المشرف</div>
+    <div class="gate-sub" id="gate-sub">أدخل اسمك وكود المجموعة الذي أرسله لك المشرف</div>
+    <input class="gate-name" id="gate-name" type="text" placeholder="اسمك (كما في كشف الطلاب)" autocomplete="off"
+      onkeydown="if(event.key==='Enter')document.getElementById('gate-inp').focus()">
     <input class="gate-inp" id="gate-inp" type="text" placeholder="كود المجموعة"
       onkeydown="if(event.key==='Enter')doCode()"
       oninput="this.value=this.value.toUpperCase()">
     <div class="gate-err" id="gate-err"></div>
+    <div class="gate-note">✍️ محادثاتك مع المساعد تُسجَّل لأغراض البحث العلمي فقط، ولا تُستخدم في تقييمك.</div>
     <button class="gate-btn" onclick="doCode()">🚀 دخول البيئة</button>
     <button class="gate-cancel" onclick="closeGate()">← إلغاء</button>
   </div>
@@ -1020,7 +1058,7 @@ function askCode(gid) {
   var saved = sessionStorage.getItem('sleips_' + gid);
   if (saved === 'ok') { enterGroup(gid); return; }
   document.getElementById('gate-title').textContent = GROUP_NAMES[gid] || gid;
-  document.getElementById('gate-sub').textContent = 'أدخل كود المجموعة الذي أرسله لك المشرف';
+  document.getElementById('gate-sub').textContent = 'أدخل اسمك وكود المجموعة الذي أرسله لك المشرف';
   document.getElementById('gate-inp').value = '';
   document.getElementById('gate-err').style.display = 'none';
   document.getElementById('gate-ov').classList.add('open');
@@ -1037,8 +1075,16 @@ function showGroupAccessDenied(gid) {
 }
 
 function doCode() {
-  var val = document.getElementById('gate-inp').value.trim().toUpperCase();
+  var nameEl = document.getElementById('gate-name');
+  var sname = nameEl ? nameEl.value.trim().replace(/\s+/g, ' ') : '';
   var err = document.getElementById('gate-err');
+  if (sname.length < 3) {
+    err.innerHTML = '✍️ اكتب اسمك أولاً (كما في كشف الطلاب)';
+    err.style.display = 'block';
+    if (nameEl) nameEl.focus();
+    return;
+  }
+  var val = document.getElementById('gate-inp').value.trim().toUpperCase();
   var resolved = CODES[val];
   if (!resolved) {
     err.innerHTML = '❌ الكود غير صحيح — تأكد من الكود الذي أرسله لك المشرف';
@@ -1052,6 +1098,7 @@ function doCode() {
   sessionStorage.setItem('sleips_' + resolved, 'ok');
   sessionStorage.setItem('sleips_auth_group', resolved);
   sessionStorage.setItem('sleips_group_code', val);
+  sessionStorage.setItem('sleips_student_name', sname);
   document.getElementById('gate-ov').classList.remove('open');
   _pending = null;
   enterGroup(resolved);
@@ -1431,7 +1478,7 @@ async function cwSend() {
     var res=await fetch(SLEIPS_API+'/chat',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-      body:JSON.stringify({messages:msgs,module_title:modData?(modData.chatTitle||modData.title):null})
+      body:JSON.stringify({messages:msgs,module_title:modData?(modData.chatTitle||modData.title):null,student_name:(sessionStorage.getItem('sleips_student_name')||''),module_num:_mod||null})
     });
     if(res.status===401){
       sessionStorage.removeItem('sleips_session');
@@ -1440,7 +1487,7 @@ async function cwSend() {
         res=await fetch(SLEIPS_API+'/chat',{
           method:'POST',
           headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-          body:JSON.stringify({messages:msgs,module_title:modData?(modData.chatTitle||modData.title):null})
+          body:JSON.stringify({messages:msgs,module_title:modData?(modData.chatTitle||modData.title):null,student_name:(sessionStorage.getItem('sleips_student_name')||''),module_num:_mod||null})
         });
       }
     }
@@ -1568,6 +1615,99 @@ function isModuleOpen(n) {
   return !!states[n];
 }
 
+// ═══════════════════════════════════════════════════════════
+// RESEARCH DATA PANEL — statistics + latest conversations + CSV export
+// ═══════════════════════════════════════════════════════════
+var RES_MODULE_NAMES = ['', 'الموديول الأول', 'الموديول الثاني', 'الموديول الثالث', 'الموديول الرابع'];
+var RES_GROUP_NAMES = { TL: 'دعم المعلم الذكي · سعة منخفضة', TH: 'دعم المعلم الذكي · سعة مرتفعة', PL: 'دعم الأقران الذكي · سعة منخفضة', PH: 'دعم الأقران الذكي · سعة مرتفعة' };
+var RES_COND = {
+  TL: ['دعم المعلم الذكي', 'منخفضة'], TH: ['دعم المعلم الذكي', 'مرتفعة'],
+  PL: ['دعم الأقران الذكي', 'منخفضة'], PH: ['دعم الأقران الذكي', 'مرتفعة'],
+};
+
+function openResearch() {
+  document.getElementById('sup-panel').style.display = 'none';
+  document.getElementById('research-panel').style.display = 'flex';
+  var k = sessionStorage.getItem('sleips_export_key') || '';
+  if (k) { document.getElementById('res-key').value = k; loadResearch(); }
+}
+function closeResearch() {
+  document.getElementById('research-panel').style.display = 'none';
+  document.getElementById('sup-panel').style.display = 'flex';
+}
+function resKey() { return document.getElementById('res-key').value.trim(); }
+function resMsg(t) {
+  var m = document.getElementById('res-msg');
+  m.textContent = t; m.style.display = 'block';
+}
+function resQuery() {
+  var k = resKey();
+  var p = ['key=' + encodeURIComponent(k)];
+  var g = document.getElementById('res-group').value;
+  var f = document.getElementById('res-from').value;
+  var t = document.getElementById('res-to').value;
+  if (g) p.push('group=' + encodeURIComponent(g));
+  if (f) p.push('from=' + encodeURIComponent(f + 'T00:00:00Z'));
+  if (t) p.push('to=' + encodeURIComponent(t + 'T23:59:59Z'));
+  return p.join('&');
+}
+function resWhen(s) {
+  if (!s) return '—';
+  return s.slice(8, 10) + '/' + s.slice(5, 7) + ' · ' + s.slice(11, 16);
+}
+function loadResearch() {
+  if (!resKey()) { resMsg('أدخل مفتاح التصدير أولاً'); return; }
+  sessionStorage.setItem('sleips_export_key', resKey());
+  document.getElementById('res-msg').style.display = 'none';
+  fetch(SLEIPS_API + '/log/stats?' + resQuery())
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (!d || d.error) { resMsg(d && d.error === 'forbidden' ? 'مفتاح التصدير غير صحيح' : 'تعذّر جلب البيانات'); return; }
+      renderResearch(d);
+    })
+    .catch(function() { resMsg('تعذّر الاتصال بالخادم'); });
+}
+function renderResearch(d) {
+  var t = d.totals || {};
+  document.getElementById('res-total').textContent = t.turns || 0;
+  document.getElementById('res-students').textContent = t.students || 0;
+  document.getElementById('res-groups').textContent = t.groups || 0;
+  document.getElementById('res-last').textContent = resWhen(t.last_local);
+
+  document.getElementById('res-groups-body').innerHTML = (d.by_group || []).map(function(g) {
+    var c = RES_COND[g.group_id] || ['—', '—'];
+    var capCls = c[1] === 'منخفضة' ? 'cap-low' : 'cap-high';
+    return '<div class="res-grow">' +
+      '<span class="gname">' + (RES_GROUP_NAMES[g.group_id] || g.group_id) +
+        '<span class="gcond">' + c[0] + ' · سعة <span class="' + capCls + '">' + c[1] + '</span></span></span>' +
+      '<span class="num">' + (g.students || 0) + '</span>' +
+      '<span class="num">' + (g.turns || 0) + '</span>' +
+      '<span class="num">' + (g.avg || 0) + '</span>' +
+      '<span class="num">' + resWhen(g.last_local) + '</span>' +
+      '<span class="gstats">' + (g.students || 0) + ' طالب · ' + (g.turns || 0) + ' رسالة · ' + (g.avg || 0) + ' متوسط/طالب · آخر نشاط ' + resWhen(g.last_local) + '</span>' +
+      '</div>';
+  }).join('');
+
+  document.getElementById('res-modules').innerHTML = (d.by_module || []).map(function(m) {
+    return '<div class="res-mod"><b>' + (m.turns || 0) + '</b><span>' + (RES_MODULE_NAMES[m.module] || ('موديول ' + m.module)) + '</span></div>';
+  }).join('');
+
+  var recent = d.recent || [];
+  document.getElementById('res-recent').innerHTML = recent.length ? recent.map(function(r) {
+    var q = String(r.prompt || '').slice(0, 90);
+    if (String(r.prompt || '').length > 90) q += '…';
+    return '<div class="res-turn">' +
+      '<div class="who">' + (r.student_name || 'بدون اسم') + ' · ' + (RES_GROUP_NAMES[r.group_id] || r.group_id) + '</div>' +
+      '<div class="q">' + q.replace(/</g, '&lt;') + '</div>' +
+      '<div class="meta">' + (RES_MODULE_NAMES[r.module_num] || r.module || '—') + ' · ' + resWhen(r.ts_local) + '</div>' +
+      '</div>';
+  }).join('') : '<div style="font-size:12px;color:rgba(255,255,255,.4);font-family:Cairo;">لا توجد محادثات مسجّلة بعد.</div>';
+}
+function downloadCSV() {
+  if (!resKey()) { resMsg('أدخل مفتاح التصدير أولاً'); return; }
+  window.open(SLEIPS_API + '/log/export?' + resQuery(), '_blank');
+}
+
 // Init
 window.onload = function() {
   nav('home');
@@ -1609,7 +1749,63 @@ window.onload = function() {
       ملاحظة: التغيير هنا يخص هذا المتصفح فقط؛ فتح موديول لجميع الطلبة يتم بتعديل الكود وإعادة النشر
     </div>
     
+        <button onclick="openResearch()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#6ee7b7;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">📊 بيانات البحث والتصدير</button>
         <button onclick="closeSup()" style="width:100%;padding:12px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;">✓ حفظ وإغلاق</button>
+  </div>
+</div>
+
+<!-- RESEARCH DATA PANEL -->
+<div id="research-panel" style="display:none;position:fixed;inset:0;background:rgba(10,22,40,.97);z-index:850;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(14px);">
+  <div class="res-wrap">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:38px;margin-bottom:6px;">📊</div>
+      <div style="font-size:19px;font-weight:800;color:#fff;font-family:Cairo;">بيانات البحث — محادثات المساعد</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;font-family:Cairo;line-height:1.7;">كل سؤال ورد للمساعد يُسجَّل تلقائيًا مع الوقت واسم الطالب والموديول.</div>
+    </div>
+
+    <input id="res-key" class="res-in" type="password" placeholder="مفتاح التصدير..." style="margin-bottom:8px;"
+      onkeydown="if(event.key==='Enter')loadResearch()">
+    <div id="res-filters" style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+      <select id="res-group" class="res-in" style="font-size:12px;padding:9px;">
+        <option value="">كل المجموعات</option>
+        <option value="TL">دعم المعلم الذكي · سعة منخفضة</option>
+        <option value="TH">دعم المعلم الذكي · سعة مرتفعة</option>
+        <option value="PL">دعم الأقران الذكي · سعة منخفضة</option>
+        <option value="PH">دعم الأقران الذكي · سعة مرتفعة</option>
+      </select>
+      <input id="res-from" class="res-in" type="date" style="font-size:12px;padding:9px;">
+      <input id="res-to" class="res-in" type="date" style="font-size:12px;padding:9px;">
+    </div>
+    <div id="res-msg" style="display:none;background:rgba(220,38,38,.15);color:#fca5a5;border-radius:8px;padding:8px;font-size:12px;margin-bottom:10px;font-family:Cairo;"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+      <div class="res-tile"><b id="res-total">—</b><span>رسالة مسجّلة</span></div>
+      <div class="res-tile"><b id="res-students">—</b><span>طالب</span></div>
+      <div class="res-tile"><b id="res-groups">—</b><span>مجموعة نشطة</span></div>
+      <div class="res-tile"><b id="res-last" style="font-size:15px;line-height:1.5;">—</b><span>آخر تسجيل</span></div>
+    </div>
+
+    <div class="res-sec">
+      <div class="res-sec-h">👥 المجموعات</div>
+      <div class="res-grow res-ghead"><span>المجموعة</span><span class="num">طلاب</span><span class="num">رسائل</span><span class="num">متوسط/طالب</span><span class="num">آخر نشاط</span></div>
+      <div id="res-groups-body"></div>
+    </div>
+
+    <div class="res-sec">
+      <div class="res-sec-h">📚 الموديولات</div>
+      <div id="res-modules" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+    </div>
+
+    <div class="res-sec">
+      <div class="res-sec-h">💬 آخر المحادثات</div>
+      <div id="res-recent"></div>
+    </div>
+
+    <button onclick="downloadCSV()" style="width:100%;padding:13px;background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Cairo;margin-top:16px;margin-bottom:8px;">⬇️ تحميل ملف CSV</button>
+    <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.7;margin-bottom:14px;text-align:center;">يفتح في Excel مباشرة، ويحترم الفلاتر المختارة. الأعمدة: التاريخ، كود المجموعة، المجموعة، اسم الطالب، الموديول، سؤال الطالب، رد المساعد.</div>
+
+    <button onclick="loadResearch()" style="width:100%;padding:12px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🔄 تحديث الأرقام</button>
+    <button onclick="closeResearch()" style="width:100%;padding:12px;background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:10px;font-size:13px;cursor:pointer;font-family:Cairo;">← رجوع للوحة المشرف</button>
   </div>
 </div>
 
