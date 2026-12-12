@@ -1990,7 +1990,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-13-1';
+  var BUILD_VERSION = '2026-12-13-2';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
