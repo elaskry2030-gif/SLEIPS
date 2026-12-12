@@ -1678,8 +1678,7 @@ function renderResearch(d) {
     var c = RES_COND[g.group_id] || ['—', '—'];
     var capCls = c[1] === 'منخفضة' ? 'cap-low' : 'cap-high';
     return '<div class="res-grow">' +
-      '<span class="gname">' + (RES_GROUP_NAMES[g.group_id] || g.group_id) +
-        '<span class="gcond">' + c[0] + ' · سعة <span class="' + capCls + '">' + c[1] + '</span></span></span>' +
+      '<span class="gname">' + (RES_GROUP_NAMES[g.group_id] || g.group_id) + '</span>' +
       '<span class="num">' + (g.students || 0) + '</span>' +
       '<span class="num">' + (g.turns || 0) + '</span>' +
       '<span class="num">' + (g.avg || 0) + '</span>' +
