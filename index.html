@@ -1135,7 +1135,7 @@ function enterGroup(gid) {
 function openModule(modNum, gid) {
   // Check if module is unlocked by supervisor
   if(!isModuleOpen(modNum)) {
-    showToast('🔒 هذا الموديول غير متاح بعد — انتظر إشارة المشرف');
+    showToast(moduleLockMessage(modNum));
     return;
   }
   _gid = gid;
@@ -1588,6 +1588,7 @@ function checkSupCode() {
   }
   document.getElementById('sup-gate').style.display = 'none';
   document.getElementById('sup-panel').style.display = 'flex';
+  try { sessionStorage.setItem('sleips_sup_preview', '1'); } catch (e) {}
   updateSupUI();
 }
 
@@ -1617,13 +1618,42 @@ function updateSupUI() {
 }
 
 function closeSup() {
+  try { sessionStorage.removeItem('sleips_sup_preview'); } catch (e) {}
   document.getElementById('sup-panel').style.display = 'none';
   showToast('✅ تم حفظ إعدادات الموديولات');
 }
 
+// حالة الموديول: 'none' (مفيش تواريخ) أو 'before' / 'open' / 'ended'
+function moduleWindow(n) {
+  var s = MOD_SCHEDULE && MOD_SCHEDULE[n];
+  if (!s || !s.start) return { state: 'none' };
+  var p = String(s.start).split('-');
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!y || !m || !d) return { state: 'none' };
+  var start = new Date(y, m - 1, d); start.setHours(0,0,0,0);
+  var days = Number(s.days) || 1;
+  var today = new Date(); today.setHours(0,0,0,0);
+  if (today < start) return { state: 'before', start: start };
+  var end = new Date(start.getTime() + days * 86400000);
+  if (today >= end) return { state: 'ended' };
+  return { state: 'open' };
+}
+function supPreview() {
+  try { return sessionStorage.getItem('sleips_sup_preview') === '1'; } catch (e) { return false; }
+}
 function isModuleOpen(n) {
+  var w = moduleWindow(n);
+  if (w.state !== 'none') return w.state === 'open' || supPreview();
   var states = JSON.parse(localStorage.getItem('sleips_mod_states') || 'null') || MODULE_UNLOCKED;
   return !!states[n];
+}
+function moduleLockMessage(n) {
+  var w = moduleWindow(n);
+  if (w.state === 'before') {
+    return '🔒 الموديول لسه مقفول — يفتح يوم ' + w.start.getDate() + ' ' + AR_MONTHS[w.start.getMonth()];
+  }
+  if (w.state === 'ended') return '🔒 انتهت مدة هذا الموديول';
+  return '🔒 هذا الموديول غير متاح بعد — انتظر إشارة المشرف';
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1990,7 +2020,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-13-2';
+  var BUILD_VERSION = '2026-12-13-3';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
