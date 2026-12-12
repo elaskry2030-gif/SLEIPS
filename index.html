@@ -115,7 +115,7 @@ body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);mi
 .grp-ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:22px;}
 .grp-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.5px;}
 .grp-name{font-size:14px;font-weight:800;}
-.grp-support{font-size:11px;font-weight:700;color:#67e8f9;margin-top:3px;letter-spacing:.2px;}
+.grp-cap{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 12px;font-size:11px;font-weight:700;margin-bottom:10px;}
 .grp-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.8;}
 .grp-btn{width:100%;margin-top:14px;padding:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Cairo';transition:all .15s;}
 .grp-btn:hover{background:rgba(255,255,255,.14);}
@@ -169,7 +169,7 @@ footer p{font-size:11px;color:rgba(255,255,255,.3);line-height:1.9;}
 .gp-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,.65);}
 
 .gp-content{max-width:900px;margin:0 auto;padding:28px 16px;}
-.gp-info{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px;}
+.gp-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
 .gp-info-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px;text-align:center;}
 .gp-info-ico{font-size:28px;margin-bottom:6px;}
 .gp-info-lbl{font-size:10px;color:rgba(255,255,255,.4);font-weight:600;margin-bottom:3px;}
@@ -551,23 +551,27 @@ html,body{overflow-x:hidden;}
       <p class="sec-p">اختر المجموعة التي حددها لك المشرف وأدخل كود الدخول للبدء مباشرة داخل البيئة.</p>
       <div class="groups-grid" style="margin-top:32px;">
         <div class="grp-card" style="--gc:#0E7490" onclick="askCode('TL')">
-          <div class="grp-h"><div class="grp-ico">📚</div><div><div class="grp-label">GROUP 01</div><div class="grp-name">⁦M2-معلم⁩</div><div class="grp-support">دعم المعلم الذكي</div></div></div>
-          <p class="grp-desc">مجموعة بحثية — ٤ موديولات تعليمية ومساعد ذكي.</p>
+          <div class="grp-h"><div class="grp-ico">👨‍🏫</div><div><div class="grp-label">GROUP 01</div><div class="grp-name">دعم المعلم الذكي</div></div></div>
+          <div class="grp-cap" style="background:rgba(217,119,6,.2);color:#FCD34D;">🧠 سعة عقلية منخفضة</div>
+          <p class="grp-desc">وكيل يحاكي المعلم — يشرح ويوجّه بأسلوب تربوي رسمي ومنظّم.</p>
           <button class="grp-btn">🔐 دخول م١</button>
         </div>
         <div class="grp-card" style="--gc:#0891b2" onclick="askCode('TH')">
-          <div class="grp-h"><div class="grp-ico">📚</div><div><div class="grp-label">GROUP 02</div><div class="grp-name">⁦M1-معلم⁩</div><div class="grp-support">دعم المعلم الذكي</div></div></div>
-          <p class="grp-desc">مجموعة بحثية — ٤ موديولات تعليمية ومساعد ذكي.</p>
+          <div class="grp-h"><div class="grp-ico">👨‍🏫</div><div><div class="grp-label">GROUP 02</div><div class="grp-name">دعم المعلم الذكي</div></div></div>
+          <div class="grp-cap" style="background:rgba(5,150,105,.2);color:#6ee7b7;">🧠 سعة عقلية مرتفعة</div>
+          <p class="grp-desc">وكيل يحاكي المعلم — يشرح ويوجّه بأسلوب تربوي رسمي ومنظّم.</p>
           <button class="grp-btn">🔐 دخول م٢</button>
         </div>
         <div class="grp-card" style="--gc:#7C3AED" onclick="askCode('PL')">
-          <div class="grp-h"><div class="grp-ico">📚</div><div><div class="grp-label">GROUP 03</div><div class="grp-name">⁦M2-أقران⁩</div><div class="grp-support">دعم الأقران الذكي</div></div></div>
-          <p class="grp-desc">مجموعة بحثية — ٤ موديولات تعليمية ومساعد ذكي.</p>
+          <div class="grp-h"><div class="grp-ico">👥</div><div><div class="grp-label">GROUP 03</div><div class="grp-name">دعم الأقران الذكي</div></div></div>
+          <div class="grp-cap" style="background:rgba(217,119,6,.2);color:#FCD34D;">🧠 سعة عقلية منخفضة</div>
+          <p class="grp-desc">وكيل يحاكي الزميل — يتبادل الأفكار بأسلوب ودود غير رسمي.</p>
           <button class="grp-btn">🔐 دخول م٣</button>
         </div>
         <div class="grp-card" style="--gc:#6d28d9" onclick="askCode('PH')">
-          <div class="grp-h"><div class="grp-ico">📚</div><div><div class="grp-label">GROUP 04</div><div class="grp-name">⁦M1-أقران⁩</div><div class="grp-support">دعم الأقران الذكي</div></div></div>
-          <p class="grp-desc">مجموعة بحثية — ٤ موديولات تعليمية ومساعد ذكي.</p>
+          <div class="grp-h"><div class="grp-ico">👥</div><div><div class="grp-label">GROUP 04</div><div class="grp-name">دعم الأقران الذكي</div></div></div>
+          <div class="grp-cap" style="background:rgba(5,150,105,.2);color:#6ee7b7;">🧠 سعة عقلية مرتفعة</div>
+          <p class="grp-desc">وكيل يحاكي الزميل — يتبادل الأفكار بأسلوب ودود غير رسمي.</p>
           <button class="grp-btn">🔐 دخول م٤</button>
         </div>
       </div>
@@ -612,16 +616,17 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero" style="--gc-25:rgba(14,116,144,.25)">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">⁦M2-معلم⁩ — دعم المعلم الذكي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م١ — دعم المعلم الذكي</div><div class="tb-sub">سعة عقلية منخفضة</div></div>
     </div>
     <div class="gp-eye"><span>👨‍🏫 م١ — وكيل المعلم الذكي</span></div>
-    <h1 class="gp-h1">مرحباً بك في ⁦M2-معلم⁩</h1>
-    <p class="gp-sub">دعم المعلم الذكي</p>
-    <div class="gp-chips"><div class="gp-chip">👨‍🏫 وكيل المعلم</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <h1 class="gp-h1">مرحباً بك في المجموعة الأولى</h1>
+    <p class="gp-sub">دعم المعلم الذكي — سعة عقلية منخفضة</p>
+    <div class="gp-chips"><div class="gp-chip">👨‍🏫 وكيل المعلم</div><div class="gp-chip">🧠 سعة منخفضة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
       <div class="gp-info-card"><div class="gp-info-ico">👨‍🏫</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل المعلم الذكي</div></div>
+      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">منخفضة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -643,16 +648,17 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">⁦M1-معلم⁩ — دعم المعلم الذكي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م٢ — دعم المعلم الذكي</div><div class="tb-sub">سعة عقلية مرتفعة</div></div>
     </div>
     <div class="gp-eye"><span>👨‍🏫 م٢ — وكيل المعلم الذكي</span></div>
-    <h1 class="gp-h1">مرحباً بك في ⁦M1-معلم⁩</h1>
-    <p class="gp-sub">دعم المعلم الذكي</p>
-    <div class="gp-chips"><div class="gp-chip">👨‍🏫 وكيل المعلم</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <h1 class="gp-h1">مرحباً بك في المجموعة الثانية</h1>
+    <p class="gp-sub">دعم المعلم الذكي — سعة عقلية مرتفعة</p>
+    <div class="gp-chips"><div class="gp-chip">👨‍🏫 وكيل المعلم</div><div class="gp-chip">🧠 سعة مرتفعة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
       <div class="gp-info-card"><div class="gp-info-ico">👨‍🏫</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل المعلم الذكي</div></div>
+      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">مرتفعة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -674,16 +680,17 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">⁦M2-أقران⁩ — دعم الأقران الذكي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م٣ — دعم الأقران الذكي</div><div class="tb-sub">سعة عقلية منخفضة</div></div>
     </div>
     <div class="gp-eye"><span>👥 م٣ — وكيل الأقران الذكي</span></div>
-    <h1 class="gp-h1">مرحباً بك في ⁦M2-أقران⁩</h1>
-    <p class="gp-sub">دعم الأقران الذكي</p>
-    <div class="gp-chips"><div class="gp-chip">👥 وكيل الأقران</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <h1 class="gp-h1">مرحباً بك في المجموعة الثالثة</h1>
+    <p class="gp-sub">دعم الأقران الذكي — سعة عقلية منخفضة</p>
+    <div class="gp-chips"><div class="gp-chip">👥 وكيل الأقران</div><div class="gp-chip">🧠 سعة منخفضة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
       <div class="gp-info-card"><div class="gp-info-ico">👥</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل الأقران الذكي</div></div>
+      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">منخفضة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -705,16 +712,17 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">⁦M1-أقران⁩ — دعم الأقران الذكي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م٤ — دعم الأقران الذكي</div><div class="tb-sub">سعة عقلية مرتفعة</div></div>
     </div>
     <div class="gp-eye"><span>👥 م٤ — وكيل الأقران الذكي</span></div>
-    <h1 class="gp-h1">مرحباً بك في ⁦M1-أقران⁩</h1>
-    <p class="gp-sub">دعم الأقران الذكي</p>
-    <div class="gp-chips"><div class="gp-chip">👥 وكيل الأقران</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <h1 class="gp-h1">مرحباً بك في المجموعة الرابعة</h1>
+    <p class="gp-sub">دعم الأقران الذكي — سعة عقلية مرتفعة</p>
+    <div class="gp-chips"><div class="gp-chip">👥 وكيل الأقران</div><div class="gp-chip">🧠 سعة مرتفعة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
       <div class="gp-info-card"><div class="gp-info-ico">👥</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل الأقران الذكي</div></div>
+      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">مرتفعة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -779,10 +787,10 @@ html,body{overflow-x:hidden;}
 // CONFIGURATION
 // ═══════════════════════════════════════════════════════════
 const GC = {
-  TL:{label:'م١',color:'#0E7490',agent:'teacher',icon:'👨‍🏫',name:'وكيل المعلم الذكي'},
-  TH:{label:'م٢',color:'#0891b2',agent:'teacher',icon:'👨‍🏫',name:'وكيل المعلم الذكي'},
-  PL:{label:'م٣',color:'#7C3AED',agent:'peer',icon:'👥',name:'وكيل الأقران الذكي'},
-  PH:{label:'م٤',color:'#6d28d9',agent:'peer',icon:'👥',name:'وكيل الأقران الذكي'},
+  TL:{label:'م١',color:'#0E7490',agent:'teacher',cap:'low',icon:'👨‍🏫',name:'وكيل المعلم الذكي',capLabel:'منخفضة'},
+  TH:{label:'م٢',color:'#0891b2',agent:'teacher',cap:'high',icon:'👨‍🏫',name:'وكيل المعلم الذكي',capLabel:'مرتفعة'},
+  PL:{label:'م٣',color:'#7C3AED',agent:'peer',cap:'low',icon:'👥',name:'وكيل الأقران الذكي',capLabel:'منخفضة'},
+  PH:{label:'م٤',color:'#6d28d9',agent:'peer',cap:'high',icon:'👥',name:'وكيل الأقران الذكي',capLabel:'مرتفعة'},
 };
 
 const CODES = {'SLEIPS-M1':'TL','SLEIPS-M2':'TH','SLEIPS-M3':'PL','SLEIPS-M4':'PH'};
@@ -996,10 +1004,10 @@ function showGroupPage(gid) {
 // ACCESS GATE
 // ═══════════════════════════════════════════════════════════
 const GROUP_NAMES = {
-  TL:'⁦M2-معلم⁩ — دعم المعلم الذكي',
-  TH:'⁦M1-معلم⁩ — دعم المعلم الذكي',
-  PL:'⁦M2-أقران⁩ — دعم الأقران الذكي',
-  PH:'⁦M1-أقران⁩ — دعم الأقران الذكي',
+  TL:'م١ — دعم المعلم الذكي (سعة منخفضة)',
+  TH:'م٢ — دعم المعلم الذكي (سعة مرتفعة)',
+  PL:'م٣ — دعم الأقران الذكي (سعة منخفضة)',
+  PH:'م٤ — دعم الأقران الذكي (سعة مرتفعة)',
 };
 
 function askCode(gid) {
@@ -1287,7 +1295,6 @@ function setupChat(gid, modNum, g, data) {
   document.getElementById('cw-hd').style.borderBottomColor = g.color;
   document.getElementById('cw-send').style.background = g.color;
 
-  var simple = (gid === 'TL' || gid === 'PL');
   var qs = (g.agent === 'teacher') ? data.qsT : data.qsP;
   var qpsEl = document.getElementById('qps');
   qpsEl.innerHTML = qs.map(function(q) {
@@ -1295,10 +1302,10 @@ function setupChat(gid, modNum, g, data) {
   }).join('');
 
   var welcome = g.agent === 'teacher'
-    ? (simple
+    ? (g.cap === 'low'
         ? 'أستاذك هنا 👨‍🏫\nأهلاً! أنا هنا لشرح ' + data.title + ' بخطوات واضحة. اسألني!'
         : 'أستاذك هنا 👨‍🏫\nأهلاً! سنستكشف ' + data.title + ' بعمق تقني.')
-    : (simple
+    : (g.cap === 'low'
         ? 'زميلك هنا 👥\nأهلاً! هنتعلم ' + data.title + ' سوا بأسلوب بسيط. 😊'
         : 'زميلك هنا 👥\nأهلاً! موضوع ' + data.title + ' رائع — هنناقشه بعمق. 😊');
 
