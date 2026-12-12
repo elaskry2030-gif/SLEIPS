@@ -1736,8 +1736,8 @@ function resPurge() {
     .then(function(d) {
       btn.disabled = false; btn.textContent = '🗑 مسح البيانات'; btn.style.background = 'rgba(220,38,38,.15)';
       if (!d || d.error) { resMsg(d && d.error === 'forbidden' ? 'مفتاح التصدير غير صحيح' : 'تعذّر مسح البيانات'); return; }
-      resMsg('تم مسح ' + (d.deleted || 0) + ' رسالة. كل الأرقام رجعت صفر.', true);
       loadResearch();
+      setTimeout(function() { resMsg('تم مسح ' + (d.deleted || 0) + ' رسالة. كل الأرقام رجعت صفر.', true); }, 900);
     })
     .catch(function() {
       btn.disabled = false; btn.textContent = '🗑 مسح البيانات'; btn.style.background = 'rgba(220,38,38,.15)';
