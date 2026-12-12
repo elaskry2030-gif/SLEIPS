@@ -66,6 +66,12 @@ body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);mi
 .gate-inp:focus{border-color:var(--teal2);}
 .gate-name{width:100%;padding:14px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;font-size:15px;color:#fff;text-align:center;font-family:'Cairo';outline:none;box-sizing:border-box;margin-bottom:10px;}
 .gate-note{font-size:11px;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:14px;font-family:'Cairo';}
+.mod-badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 11px;font-size:11px;font-weight:800;font-family:'Cairo';margin-top:8px;}
+.mod-badge.soon{background:rgba(6,182,212,.16);color:#67e8f9;}
+.mod-badge.live{background:rgba(5,150,105,.18);color:#6ee7b7;}
+.mod-badge.done{background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);}
+.sch-row{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:8px;align-items:center;margin-bottom:8px;font-family:'Cairo';}
+.sch-name{font-size:12px;color:#fff;font-weight:700;}
 .res-wrap{background:#132338;border:1px solid rgba(6,182,212,.25);border-radius:22px;padding:28px 24px;max-width:760px;width:100%;box-shadow:0 28px 70px rgba(0,0,0,.6);max-height:94vh;overflow:auto;}
 .res-tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 8px;text-align:center;}
 .res-tile b{display:block;font-size:22px;font-weight:800;color:#6ee7b7;font-family:'Cairo';line-height:1.2;}
@@ -1750,6 +1756,94 @@ function downloadCSV() {
   window.open(SLEIPS_API + '/log/export?' + resQuery(), '_blank');
 }
 
+// ═══════════════════════════════════════════════════════════
+// مواعيد الموديولات — بادج للطالب + شاشة للمشرف
+// ═══════════════════════════════════════════════════════════
+var MOD_SCHEDULE = null;
+var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function schedText(s) {
+  if (!s || !s.start) return null;
+  var parts = String(s.start).split('-');
+  var y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+  if (!y || !m || !d) return null;
+  var start = new Date(y, m - 1, d);
+  var days = Number(s.days) || 0;
+  var today = new Date(); today.setHours(0,0,0,0);
+  var startDay = new Date(start.getTime()); startDay.setHours(0,0,0,0);
+  var before = Math.round((startDay - today) / 86400000);
+  if (before > 0) return { text: 'يفتح يوم ' + d + ' ' + AR_MONTHS[m - 1], cls: 'soon' };
+  var endDay = new Date(startDay.getTime() + Math.max(days, 1) * 86400000);
+  var left = Math.round((endDay - today) / 86400000);
+  if (left <= 0) return { text: 'انتهى', cls: 'done' };
+  return { text: left === 1 ? 'باقي يوم' : 'باقي ' + left + ' أيام', cls: 'live' };
+}
+function renderScheduleBadges() {
+  var cards = document.querySelectorAll('.mod-card');
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var oc = card.getAttribute('onclick') || '';
+    var mm = oc.match(/openModule\((\d+)/);
+    if (!mm) continue;
+    var info = MOD_SCHEDULE ? schedText(MOD_SCHEDULE[mm[1]]) : null;
+    var old = card.querySelector('.mod-badge');
+    if (old) old.parentNode.removeChild(old);
+    if (!info) continue;
+    var b = document.createElement('div');
+    b.className = 'mod-badge ' + info.cls;
+    b.textContent = (info.cls === 'done' ? '✅ ' : info.cls === 'live' ? '⏳ ' : '🗓 ') + info.text;
+    var tags = card.querySelector('.mc-tags');
+    if (tags) card.insertBefore(b, tags); else card.appendChild(b);
+  }
+}
+function loadSchedule() {
+  fetch(SLEIPS_API + '/schedule')
+    .then(function(r) { return r.json(); })
+    .then(function(d) { MOD_SCHEDULE = (d && d.schedule) || {}; renderScheduleBadges(); })
+    .catch(function() { MOD_SCHEDULE = {}; renderScheduleBadges(); });
+}
+function openSchedule() {
+  document.getElementById('sup-panel').style.display = 'none';
+  document.getElementById('sched-panel').style.display = 'flex';
+  document.getElementById('sch-msg').style.display = 'none';
+  fetch(SLEIPS_API + '/schedule')
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var s = (d && d.schedule) || {};
+      [1,2,3,4].forEach(function(n) {
+        var row = s[n] || {};
+        document.getElementById('sch-date-' + n).value = row.start || '';
+        document.getElementById('sch-days-' + n).value = row.days || '';
+      });
+    })
+    .catch(function() {});
+}
+function closeSchedule() {
+  document.getElementById('sched-panel').style.display = 'none';
+  document.getElementById('sup-panel').style.display = 'flex';
+}
+function saveSchedule() {
+  var out = {};
+  [1,2,3,4].forEach(function(n) {
+    var d = document.getElementById('sch-date-' + n).value.trim();
+    var days = Number(document.getElementById('sch-days-' + n).value) || 0;
+    out[n] = { start: d, days: days };
+  });
+  var msg = document.getElementById('sch-msg');
+  fetch(SLEIPS_API + '/schedule?key=' + encodeURIComponent(SUPERVISOR_CODE), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ schedule: out })
+  }).then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (!d || d.error) { msg.textContent = 'تعذّر الحفظ'; msg.style.display = 'block'; msg.style.color = '#fca5a5'; return; }
+      MOD_SCHEDULE = d.schedule || {};
+      renderScheduleBadges();
+      msg.textContent = 'تم الحفظ ✅'; msg.style.display = 'block'; msg.style.color = '#6ee7b7';
+    })
+    .catch(function() { msg.textContent = 'تعذّر الاتصال بالخادم'; msg.style.display = 'block'; msg.style.color = '#fca5a5'; });
+}
+if (document.readyState === 'complete') { setTimeout(loadSchedule, 400); }
+else { window.addEventListener('load', function() { setTimeout(loadSchedule, 400); }); }
+
 // Init
 window.onload = function() {
   nav('home');
@@ -1791,8 +1885,28 @@ window.onload = function() {
       ملاحظة: التغيير هنا يخص هذا المتصفح فقط؛ فتح موديول لجميع الطلبة يتم بتعديل الكود وإعادة النشر
     </div>
     
+        <button onclick="openSchedule()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#67e8f9;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🗓 مواعيد الموديولات</button>
         <button onclick="openResearch()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#6ee7b7;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">📊 بيانات البحث والتصدير</button>
         <button onclick="closeSup()" style="width:100%;padding:12px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;">✓ حفظ وإغلاق</button>
+  </div>
+</div>
+
+<!-- MODULE SCHEDULE PANEL -->
+<div id="sched-panel" style="display:none;position:fixed;inset:0;background:rgba(10,22,40,.97);z-index:840;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(14px);">
+  <div class="res-wrap" style="max-width:560px;">
+    <div style="text-align:center;margin-bottom:14px;">
+      <div style="font-size:34px;margin-bottom:4px;">🗓</div>
+      <div style="font-size:18px;font-weight:800;color:#fff;font-family:Cairo;">مواعيد الموديولات</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;font-family:Cairo;line-height:1.7;">حدد تاريخ بداية كل موديول وعدد أيامه. الطالب يشوف البادج على كارت الموديول، من غير أي قفل.</div>
+    </div>
+    <div id="sch-msg" style="display:none;border-radius:8px;padding:8px;font-size:12px;margin-bottom:10px;font-family:Cairo;background:rgba(255,255,255,.06);"></div>
+    <div class="sch-row"><span class="sch-name">الموديول الأول</span><input id="sch-date-1" class="res-in" type="date" style="font-size:12px;padding:8px;"><input id="sch-days-1" class="res-in" type="number" min="0" max="365" placeholder="أيام" style="font-size:12px;padding:8px;"></div>
+    <div class="sch-row"><span class="sch-name">الموديول الثاني</span><input id="sch-date-2" class="res-in" type="date" style="font-size:12px;padding:8px;"><input id="sch-days-2" class="res-in" type="number" min="0" max="365" placeholder="أيام" style="font-size:12px;padding:8px;"></div>
+    <div class="sch-row"><span class="sch-name">الموديول الثالث</span><input id="sch-date-3" class="res-in" type="date" style="font-size:12px;padding:8px;"><input id="sch-days-3" class="res-in" type="number" min="0" max="365" placeholder="أيام" style="font-size:12px;padding:8px;"></div>
+    <div class="sch-row"><span class="sch-name">الموديول الرابع</span><input id="sch-date-4" class="res-in" type="date" style="font-size:12px;padding:8px;"><input id="sch-days-4" class="res-in" type="number" min="0" max="365" placeholder="أيام" style="font-size:12px;padding:8px;"></div>
+    <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.7;margin:8px 0 12px;text-align:center;">سيب التاريخ فاضي لو مش عايز بادج للموديول ده.</div>
+    <button onclick="saveSchedule()" style="width:100%;padding:13px;background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Cairo;margin-bottom:10px;">💾 حفظ المواعيد</button>
+    <button onclick="closeSchedule()" style="width:100%;padding:12px;background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:10px;font-size:13px;cursor:pointer;font-family:Cairo;">← رجوع للوحة المشرف</button>
   </div>
 </div>
 
