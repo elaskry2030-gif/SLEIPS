@@ -432,6 +432,30 @@ html,body{overflow-x:hidden;}
 #zoom-ov{position:fixed;inset:0;background:rgba(8,16,28,.88);z-index:9999;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto;}
 #zoom-ov img{max-width:none;width:min(1400px,200vw);background:#fff;border-radius:10px;}
 @media(max-width:860px){.sbody{font-size:15.5px;line-height:2;}.sbody pre.code{font-size:11.5px;}#zoom-ov img{width:260vw;}}
+
+/* ═══ تعليقات الموديول ═══ */
+.cmt-in{width:100%;min-height:92px;resize:vertical;background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:12px 14px;font-size:14px;font-family:'Cairo';color:#1E293B;line-height:1.85;outline:none;transition:border-color .15s;box-sizing:border-box;}
+.cmt-in:focus{border-color:var(--gc);background:#fff;}
+.cmt-name-in{width:100%;padding:10px 12px;border:2px solid #E2E8F0;border-radius:10px;font-size:13px;font-family:'Cairo';color:#1E293B;background:#F8FAFC;outline:none;box-sizing:border-box;}
+.cmt-name-in:focus{border-color:var(--gc);background:#fff;}
+.cmt-lbl{display:block;font-size:11px;font-weight:700;color:#64748B;margin-bottom:6px;font-family:'Cairo';}
+.cmt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.cmt-count{font-size:11px;color:#94A3B8;font-family:'Cairo';}
+.cmt-btn{background:var(--gc);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Cairo';box-shadow:0 4px 14px rgba(14,116,144,.22);}
+.cmt-btn:disabled{opacity:.6;cursor:default;}
+.cmt-msg{font-size:12px;font-family:'Cairo';border-radius:9px;padding:8px 12px;margin-top:10px;line-height:1.7;}
+.cmt-msg.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;}
+.cmt-msg.err{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;}
+.cmt-head{font-size:12px;font-weight:800;color:#475569;margin:18px 0 10px;padding-top:14px;border-top:1px solid #F1F5F9;font-family:'Cairo';}
+.cmt-item{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;margin-bottom:9px;}
+.cmt-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.cmt-name{font-size:12.5px;font-weight:800;color:var(--gc);font-family:'Cairo';}
+.cmt-time{font-size:10.5px;color:#94A3B8;font-family:'Cairo';}
+.cmt-body{font-size:13px;color:#334155;line-height:1.9;white-space:pre-wrap;word-break:break-word;font-family:'Cairo';}
+.cmt-empty{font-size:12px;color:#94A3B8;font-family:'Cairo';text-align:center;padding:16px 8px;}
+.cmt-del{background:rgba(220,38,38,.14);color:#fca5a5;border:1px solid rgba(220,38,38,.35);border-radius:8px;padding:4px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:'Cairo';}
+.cmt-del.armed{background:#DC2626;color:#fff;border-color:#DC2626;}
+@media(max-width:560px){.cmt-row{flex-direction:column-reverse;align-items:stretch;}.cmt-btn{width:100%;}}
 </style>
 </head>
 <body>
@@ -1279,7 +1303,28 @@ function renderModuleContent(modNum, gid, data, g) {
   html += '<button class="submit-btn" onclick="window.open(\'' + DRIVE[gid] + '\',\'_blank\')">📤 ارفع إجاباتك</button>';
   html += '</div></div>';
 
+  // Comments (تعليقات الموديول — بين طلاب نفس المجموعة فقط)
+  html += '<div class="card" id="mod-comments">';
+  html += '<div class="card-head"><div class="card-ico" style="background:#EEF2FF">💬</div><div><div class="card-title">تعليقات الموديول</div><div class="card-sub">سؤال أو ملاحظة تشاركها مع طلاب مجموعتك في هذا الموديول</div></div></div>';
+  html += '<div id="cmt-name-wrap" style="display:none;margin-bottom:10px;"><label class="cmt-lbl">اسمك (كما في كشف الطلاب)</label><input id="cmt-name" class="cmt-name-in" type="text" maxlength="80" placeholder="اكتب اسمك أولاً"></div>';
+  html += '<textarea id="cmt-text" class="cmt-in" maxlength="1000" placeholder="اكتب تعليقك هنا… (حد أقصى 1000 حرف)"></textarea>';
+  html += '<div class="cmt-row"><span id="cmt-count" class="cmt-count">0 / 1000</span><button id="cmt-send" class="cmt-btn" onclick="postComment()">إرسال التعليق</button></div>';
+  html += '<div id="cmt-msg" class="cmt-msg" style="display:none;"></div>';
+  html += '<div class="cmt-head">💬 تعليقات مجموعتك في هذا الموديول <span id="cmt-n"></span></div>';
+  html += '<div id="cmt-list"><div class="cmt-empty">جارٍ التحميل…</div></div>';
+  html += '</div>';
+
   document.getElementById('mod-content-area').innerHTML = html;
+
+  // تعليقات: تحميل القائمة + عدّاد الحروف + اسم الطالب إن لم يكن محفوظًا
+  (function(){
+    var ta = document.getElementById('cmt-text');
+    if (ta) ta.addEventListener('input', function(){ document.getElementById('cmt-count').textContent = ta.value.length + ' / 1000'; });
+    if (!(sessionStorage.getItem('sleips_student_name') || '').trim()) {
+      var nw = document.getElementById('cmt-name-wrap'); if (nw) nw.style.display = 'block';
+    }
+    renderComments(modNum, gid);
+  })();
 
   // Render tasks
   renderTasks(modNum, gid, data);
@@ -1657,6 +1702,152 @@ function moduleLockMessage(n) {
 }
 
 // ═══════════════════════════════════════════════════════════
+// تعليقات الموديول — طالب (داخل الموديول) + مشرف (شاشة البيانات)
+// الخادم يحدّد المجموعة من جلسة الطالب، فلا يرى طالب تعليقات مجموعة أخرى.
+// ═══════════════════════════════════════════════════════════
+var _cmtMod = null, _cmtGid = null, _cmtBusy = false, _cmtArm = {};
+
+function cmtEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function cmtWhen(s) {
+  if (!s) return '';
+  return s.slice(8, 10) + '/' + s.slice(5, 7) + ' · ' + s.slice(11, 16);
+}
+async function cmtToken() {
+  var t = sessionStorage.getItem('sleips_session');
+  if (t) return t;
+  var code = sessionStorage.getItem('sleips_group_code');
+  if (!code) return null;
+  try {
+    var res = await fetch(SLEIPS_API + '/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) });
+    if (!res.ok) return null;
+    var d = await res.json();
+    if (!d || !d.token) return null;
+    sessionStorage.setItem('sleips_session', d.token);
+    return d.token;
+  } catch (e) { return null; }
+}
+function cmtShowMsg(t, ok) {
+  var m = document.getElementById('cmt-msg');
+  if (!m) return;
+  m.textContent = t;
+  m.className = 'cmt-msg ' + (ok ? 'ok' : 'err');
+  m.style.display = 'block';
+}
+async function renderComments(modNum, gid) {
+  _cmtMod = modNum; _cmtGid = gid;
+  var list = document.getElementById('cmt-list');
+  if (!list) return;
+  var tok = await cmtToken();
+  if (!tok) { list.innerHTML = '<div class="cmt-empty">⚠️ تعذّر التحقق من مجموعتك — أعد الدخول بكود المجموعة.</div>'; return; }
+  try {
+    var res = await fetch(SLEIPS_API + '/comments?module=' + encodeURIComponent(modNum), { headers: { 'Authorization': 'Bearer ' + tok } });
+    if (res.status === 401) {
+      sessionStorage.removeItem('sleips_session');
+      list.innerHTML = '<div class="cmt-empty">⚠️ انتهت الجلسة — أعد تحميل الصفحة.</div>';
+      return;
+    }
+    var d = await res.json();
+    var items = (d && d.comments) || [];
+    var nEl = document.getElementById('cmt-n');
+    if (nEl) nEl.textContent = items.length ? '(' + items.length + ')' : '';
+    if (!items.length) { list.innerHTML = '<div class="cmt-empty">لا توجد تعليقات بعد — كن أول من يشارك.</div>'; return; }
+    list.innerHTML = items.map(function(c) {
+      return '<div class="cmt-item">' +
+        '<div class="cmt-h"><span class="cmt-name">' + cmtEsc(c.student_name) + '</span><span class="cmt-time">' + cmtEsc(cmtWhen(c.ts_local)) + '</span></div>' +
+        '<div class="cmt-body">' + cmtEsc(c.text) + '</div></div>';
+    }).join('');
+  } catch (e) {
+    list.innerHTML = '<div class="cmt-empty">⚠️ تعذّر تحميل التعليقات — تحقق من الإنترنت.</div>';
+  }
+}
+async function postComment() {
+  if (_cmtBusy) return;
+  var gid = _cmtGid || _gid, mod = _cmtMod || _mod;
+  if (!gid || !mod) return;
+  var textEl = document.getElementById('cmt-text');
+  var nameEl = document.getElementById('cmt-name');
+  var btn = document.getElementById('cmt-send');
+  var name = (sessionStorage.getItem('sleips_student_name') || '').trim();
+  if (!name && nameEl) name = nameEl.value.trim().replace(/\s+/g, ' ');
+  var text = (textEl.value || '').trim();
+  if (name.length < 3) {
+    cmtShowMsg('اكتب اسمك أولاً (كما في كشف الطلاب)', false);
+    var nw = document.getElementById('cmt-name-wrap');
+    if (nw) nw.style.display = 'block';
+    if (nameEl) nameEl.focus();
+    return;
+  }
+  if (!text) { cmtShowMsg('اكتب تعليقك أولاً', false); if (textEl) textEl.focus(); return; }
+  if (text.length > 1000) { cmtShowMsg('التعليق أطول من 1000 حرف — اختصره قليلًا', false); return; }
+  var tok = await cmtToken();
+  if (!tok) { cmtShowMsg('تعذّر التحقق من مجموعتك — أعد الدخول بكود المجموعة', false); return; }
+  _cmtBusy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '… جارٍ الإرسال'; }
+  try {
+    var res = await fetch(SLEIPS_API + '/comment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ group_id: gid, module_num: mod, student_name: name, text: text })
+    });
+    var d = await res.json().catch(function() { return {}; });
+    if (!res.ok) {
+      var msg = 'تعذّر إرسال التعليق — حاول مرة أخرى';
+      if (res.status === 401) { sessionStorage.removeItem('sleips_session'); msg = 'انتهت الجلسة — أعد تحميل الصفحة'; }
+      if (d && d.error === 'text_required') msg = 'اكتب تعليقك أولاً';
+      if (d && d.error === 'name_required') msg = 'اكتب اسمك أولاً';
+      cmtShowMsg(msg, false);
+      return;
+    }
+    sessionStorage.setItem('sleips_student_name', name);
+    textEl.value = '';
+    document.getElementById('cmt-count').textContent = '0 / 1000';
+    cmtShowMsg('تم إرسال تعليقك ✅', true);
+    renderComments(mod, gid);
+  } catch (e) {
+    cmtShowMsg('تعذّر الاتصال بالخادم — تحقق من الإنترنت', false);
+  } finally {
+    _cmtBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'إرسال التعليق'; }
+  }
+}
+function downloadCommentsCSV() {
+  if (!resKey()) { resMsg('أدخل مفتاح التصدير أولاً'); return; }
+  window.open(SLEIPS_API + '/comments/export?key=' + encodeURIComponent(resKey()), '_blank');
+}
+function deleteComment(id, btn) {
+  if (!resKey()) { resMsg('أدخل مفتاح التصدير أولاً'); return; }
+  if (!_cmtArm[id]) {
+    _cmtArm[id] = 1;
+    btn.textContent = '⚠️ تأكيد الحذف؟';
+    btn.classList.add('armed');
+    setTimeout(function() {
+      if (_cmtArm[id]) { _cmtArm[id] = 0; btn.textContent = '🗑 حذف'; btn.classList.remove('armed'); }
+    }, 5000);
+    return;
+  }
+  _cmtArm[id] = 0;
+  btn.disabled = true; btn.textContent = '…';
+  fetch(SLEIPS_API + '/comment/delete?key=' + encodeURIComponent(resKey()), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id })
+  }).then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (!d || d.error) {
+        resMsg(d && d.error === 'forbidden' ? 'مفتاح التصدير غير صحيح' : 'تعذّر حذف التعليق');
+        btn.disabled = false; btn.textContent = '🗑 حذف'; btn.classList.remove('armed');
+        return;
+      }
+      loadResearch();
+      resMsg('تم حذف التعليق', true);
+    })
+    .catch(function() {
+      resMsg('تعذّر الاتصال بالخادم');
+      btn.disabled = false; btn.textContent = '🗑 حذف'; btn.classList.remove('armed');
+    });
+}
+
+// ═══════════════════════════════════════════════════════════
 // RESEARCH DATA PANEL — statistics + latest conversations + CSV export
 // ═══════════════════════════════════════════════════════════
 var RES_MODULE_NAMES = ['', 'الموديول الأول', 'الموديول الثاني', 'الموديول الثالث', 'الموديول الرابع'];
@@ -1733,6 +1924,35 @@ function renderResearch(d) {
   document.getElementById('res-modules').innerHTML = (d.by_module || []).map(function(m) {
     return '<div class="res-mod"><b>' + (m.turns || 0) + '</b><span>' + (RES_MODULE_NAMES[m.module] || ('موديول ' + m.module)) + '</span></div>';
   }).join('');
+
+  // تعليقات الطلاب: العدد لكل موديول + قائمة قابلة للحذف
+  var cm = d.comments || { total: 0, by_module: [], items: [] };
+  var cmTotal = document.getElementById('res-cmt-total');
+  if (cmTotal) cmTotal.textContent = cm.total || 0;
+  var cmMods = document.getElementById('res-cmt-mods');
+  if (cmMods) {
+    cmMods.innerHTML = [1, 2, 3, 4].map(function(n) {
+      var row = (cm.by_module || []).filter(function(x) { return Number(x.module) === n; })[0] || { count: 0 };
+      return '<div class="res-mod"><b>' + (row.count || 0) + '</b><span>' + (RES_MODULE_NAMES[n] || ('موديول ' + n)) + '</span></div>';
+    }).join('');
+  }
+  var cmList = document.getElementById('res-cmt-list');
+  if (cmList) {
+    var cmItems = cm.items || [];
+    if (!cmItems.length) {
+      cmList.innerHTML = '<div style="font-size:12px;color:rgba(255,255,255,.4);font-family:Cairo;">لا توجد تعليقات بعد.</div>';
+    } else {
+      cmList.innerHTML = cmItems.map(function(c) {
+        return '<div class="res-turn">' +
+          '<div class="who">' + cmtEsc(c.student_name) + ' · ' + (RES_GROUP_NAMES[c.group_id] || c.group_id) + '</div>' +
+          '<div class="q" style="white-space:pre-wrap;">' + cmtEsc(c.text) + '</div>' +
+          '<div class="meta" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<span>' + (RES_MODULE_NAMES[c.module_num] || ('موديول ' + c.module_num)) + ' · ' + resWhen(c.ts_local) + '</span>' +
+            '<button class="cmt-del" onclick="deleteComment(' + Number(c.id) + ', this)">🗑 حذف</button>' +
+          '</div></div>';
+      }).join('');
+    }
+  }
 
   var recent = d.recent || [];
   document.getElementById('res-recent').innerHTML = recent.length ? recent.map(function(r) {
@@ -1988,6 +2208,15 @@ window.onload = function() {
     </div>
 
     <div class="res-sec">
+      <div class="res-sec-h">💬 تعليقات الطلاب في الموديولات</div>
+      <div id="res-cmt-mods" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.7;margin:8px 0 10px;text-align:center;">إجمالي التعليقات: <b id="res-cmt-total" style="color:#67e8f9;">0</b> — العدد لكل موديول أعلاه</div>
+      <button onclick="downloadCommentsCSV()" style="width:100%;padding:11px;background:linear-gradient(135deg,#0E7490,#06B6D4);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:Cairo;margin-bottom:10px;">⬇️ تحميل تعليقات الطلاب CSV</button>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.7;margin-bottom:10px;text-align:center;">الملف يحتوي كل التعليقات: المجموعة، الموديول، الاسم، النص، الوقت. اضغط 🗑 لحذف تعليق مسيء (بعد التأكيد).</div>
+      <div id="res-cmt-list" style="max-height:320px;overflow:auto;"></div>
+    </div>
+
+    <div class="res-sec">
       <div class="res-sec-h">💬 آخر المحادثات</div>
       <div id="res-recent"></div>
     </div>
@@ -2020,7 +2249,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-13-5';
+  var BUILD_VERSION = '2026-12-13-6';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
