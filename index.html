@@ -544,6 +544,7 @@ html,body{overflow-x:hidden;}
     <button class="tb-btn" onclick="nav('about')">📋 عن البحث</button>
     <button class="tb-btn" onclick="nav('groups')">👥 المجموعات</button>
     <button class="tb-btn" onclick="nav('tests')">📊 الاختبارات</button>
+    <button class="tb-btn" onclick="nav('guide')">📘 دليل الطالب</button>
   </div>
   <div id="tb-group-info" style="display:none;margin-right:auto;display:none">
     <div class="tb-badge" id="tb-badge"></div>
@@ -637,6 +638,9 @@ html,body{overflow-x:hidden;}
       <div class="sec-label">👥 مجموعات البحث</div>
       <h2 class="sec-h2">اختر مجموعتك وابدأ التعلم</h2>
       <p class="sec-p">اختر المجموعة التي حددها لك المشرف وأدخل كود الدخول للبدء مباشرة داخل البيئة.</p>
+      <div style="margin-top:16px;">
+        <button onclick="nav('guide')" style="background:rgba(6,182,212,.14);color:#67e8f9;border:1px solid rgba(6,182,212,.35);border-radius:12px;padding:11px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Cairo';">📘 اقرأ دليل الطالب الأول — إيه اللي هتعمله وإزاي تسلّم</button>
+      </div>
       <div class="groups-grid" style="margin-top:32px;">
         <div class="grp-card" style="--gc:#0E7490" onclick="askCode('TL')">
           <div class="grp-h"><div class="grp-ico">👨‍🏫</div><div><div class="grp-label">مجموعة بحثية — GROUP 01</div><div class="grp-name">دعم المعلم الذكي</div></div></div>
@@ -668,6 +672,45 @@ html,body{overflow-x:hidden;}
 </div>
 
 <!-- ══════════════════════════════════════════
+     PAGE: STUDENT GUIDE (دليل الطالب)
+══════════════════════════════════════════ -->
+<div class="page" id="page-guide">
+  <div class="sec dark">
+    <div class="sec-wrap">
+      <div class="tb-dept" style="margin-bottom:10px;">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div>
+      <div class="sec-label">📘 دليل الطالب</div>
+      <h2 class="sec-h2">إيه البيئة دي وإزاي تشتغل فيها؟</h2>
+      <p class="sec-p">دي بيئة تعلم إلكترونية للجزء العملي من البحث، فيها ٤ موديولات ومساعد ذكي في كل موديول. امشي على الترتيب ده:</p>
+      <div class="steps">
+        <div class="step"><div class="step-c">📖</div><div class="step-n">الخطوة ١</div><div class="step-t">اقرأ الموديول</div><div class="step-d">افتح الموديول من صفحة مجموعتك واقرأ الأهداف والمحتوى.</div></div>
+        <div class="step"><div class="step-c">✏️</div><div class="step-n">الخطوة ٢</div><div class="step-t">اعمل الأنشطة</div><div class="step-d">نفّذ نشاط كل موديول زي ما هو مكتوب في المحتوى.</div></div>
+        <div class="step"><div class="step-c">📤</div><div class="step-n">الخطوة ٣</div><div class="step-t">سلّم إجاباتك</div><div class="step-d">ارفع إجاباتك من فورم مجموعتك اللي على صفحتها.</div></div>
+        <div class="step"><div class="step-c">🤖</div><div class="step-n">الخطوة ٤</div><div class="step-t">اسأل المساعد</div><div class="step-d">المساعد الذكي جوه كل موديول — استخدمه وقت ما تحب.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-wrap">
+      <div class="sec-label">📤 طريقة التسليم</div>
+      <h2 class="sec-h2">إزاي تسلّم إجاباتك؟</h2>
+      <div class="about-card" style="margin-top:22px;">
+        <p style="font-size:14px;color:rgba(255,255,255,.75);line-height:2;">
+          افتح صفحة مجموعتك واضغط زرار <b style="color:#67e8f9;">«ارفع إجاباتك»</b>. الفورم بيسأل عن اسمك، والموديول، والنشاط،
+          وبعدها ترفع صور أو ملفات إجابتك. سلّم نشاط كل موديول أول ما تخلصه، قبل ما تبدأ الموديول اللي بعده.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button onclick="nav('groups')" style="background:linear-gradient(135deg,#0E7490,#06B6D4);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Cairo';">👥 روح لصفحة مجموعتك</button>
+          <button onclick="nav('tests')" style="background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Cairo';">📊 الاختبار القبلي</button>
+        </div>
+      </div>
+      <div style="margin-top:22px;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);border-right:4px solid #D97706;border-radius:12px;padding:16px 18px;font-size:13px;color:#FCD34D;line-height:1.9;font-weight:700;">
+        ⚠️ محادثاتك مع المساعد تُسجَّل لأغراض البحث العلمي فقط، ولا تُستخدم في تقييمك.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
      PAGE: TESTS
 ══════════════════════════════════════════ -->
 <div class="page" id="page-tests">
@@ -682,7 +725,7 @@ html,body{overflow-x:hidden;}
           <div class="test-t">الاختبار القبلي</div>
           <div class="test-d">يُطبَّق قبل البدء لقياس المستوى الحالي في المهارات الثلاث.</div>
           <div class="skills-row"><div class="sk">⚡ هندسة الأوامر</div><div class="sk">🧠 التفكير الحوسبي</div><div class="sk">🌐 تطوير الويب</div></div>
-          <button class="test-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSf276qD4FDlXlO6p9Uc-zrf4g3wApCmgBekTwA7yeXSkxwJeQ/viewform','_blank','noopener')">🚀 ابدأ الاختبار</button>
+          <button class="test-btn" onclick="openTest('pre')">🚀 ابدأ الاختبار</button>
         </div>
         <div class="test-card post">
           <div class="test-tag">POST-TEST • بعدي</div>
@@ -690,9 +733,12 @@ html,body{overflow-x:hidden;}
           <div class="test-t">الاختبار البعدي</div>
           <div class="test-d">يُطبَّق بعد انتهاء الموديولات لقياس مدى تنمية المهارات.</div>
           <div class="skills-row"><div class="sk">⚡ هندسة الأوامر</div><div class="sk">🧠 التفكير الحوسبي</div><div class="sk">🌐 تطوير الويب</div></div>
-          <button class="test-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSeF33eq24w9rEpeJ05awZH5pjJrOd4i7QPueolfvum8l0PxCw/viewform','_blank','noopener')">🔒 الاختبار البعدي (مغلق حتى انتهاء التطبيق)</button>
+          <button class="test-btn" onclick="openTest('post')">🔒 الاختبار البعدي (مغلق حتى انتهاء التطبيق)</button>
         </div>
       </div>
+      <p id="test-hint" style="margin-top:20px;font-size:12px;color:rgba(255,255,255,.45);line-height:1.9;text-align:center;">
+        الاختبار بيفتح على نسخة مجموعتك انت — ادخل كود مجموعتك من صفحة «المجموعات» الأول، وبعدها الزرار هيوديك لاختبار مجموعتك مباشرة.
+      </p>
     </div>
   </div>
 </div>
@@ -1643,8 +1689,46 @@ function downloadReport(modNum){
   }
 }
 
+// ═══ TESTS — نسخة فورم لكل مجموعة ═══════════════════════
+// كل مجموعة ليها نسخة من الاختبار القبلي والبعدي، وكل نسخة مربوطة بالمجموعة من غير سؤال «المجموعة».
+// كده مستحيل يتسلّم اختبار تحت مجموعة غلط.
+const PRE_TEST = {
+  TL:'https://docs.google.com/forms/d/1Z1v9is9cCa3zE7BwlsQJNEZIdqGLaH-SOmzUHsUr8C4/viewform',
+  TH:'https://docs.google.com/forms/d/1X9T__IWWeta7uGndbCUsDI4EBy02TcSO69lKlGNXXHk/viewform',
+  PL:'https://docs.google.com/forms/d/1t_iBxXl66doQgG9zzQHTaM3kJoR3PRUXjaeZDNVwods/viewform',
+  PH:'https://docs.google.com/forms/d/1POGbbc7p5clPWUOWzH3iJHJ86wTjhAji52aSMHkSfL8/viewform',
+};
+const POST_TEST = {
+  TL:'https://docs.google.com/forms/d/14gbVIka7W9HTtX9FH9hOgB4kCrZP70BJJq4ebqYPT_Q/viewform',
+  TH:'https://docs.google.com/forms/d/11KUL9exWGJ7DPQAuzlzdvXU1i9bjo3k_X6KOcZSqmkg/viewform',
+  PL:'https://docs.google.com/forms/d/1lPC_F04AQcAlXaNXMPRDE_wN634STe_MZoTLQIfNOL8/viewform',
+  PH:'https://docs.google.com/forms/d/1yJeRwEL4JGH7uU_troxa3PGQznRz2VW1Uhat8kNXsAI/viewform',
+};
+function currentGroupId() {
+  try { return _gid || sessionStorage.getItem('sleips_auth_group') || null; } catch (e) { return _gid || null; }
+}
+function openTest(kind) {
+  var gid = currentGroupId();
+  var map = (kind === 'post') ? POST_TEST : PRE_TEST;
+  if (!gid || !map[gid]) {
+    showToast('🔐 ادخل كود مجموعتك الأول من صفحة «المجموعات»');
+    nav('groups');
+    return;
+  }
+  window.open(map[gid], '_blank', 'noopener');
+}
+
 // ═══ SUPERVISOR SYSTEM ═══════════════════════════════════
-var modStates = JSON.parse(localStorage.getItem('sleips_mod_states') || 'null') || MODULE_UNLOCKED;
+// الحالة اللي بتظهر في اللوحة هي الحالة الحقيقية من الخادم (GET /schedule) — نفس اللي الطالب شايفه.
+// الدوس على موديول = 👁 معاينة على المتصفح ده بس (مش بتأثر على الطلاب).
+
+function previewMods() {
+  try { return JSON.parse(sessionStorage.getItem('sleips_preview_mods') || '{}') || {}; } catch (e) { return {}; }
+}
+function previewOn(n) {
+  var p = previewMods();
+  return !!p[n];
+}
 
 function openSupervisor() {
   document.getElementById('sup-gate').style.display = 'flex';
@@ -1662,39 +1746,71 @@ function checkSupCode() {
   }
   document.getElementById('sup-gate').style.display = 'none';
   document.getElementById('sup-panel').style.display = 'flex';
-  try { sessionStorage.setItem('sleips_sup_preview', '1'); } catch (e) {}
   updateSupUI();
+  loadSchedule(updateSupUI);
 }
 
 function toggleMod(n) {
-  modStates[n] = !modStates[n];
-  localStorage.setItem('sleips_mod_states', JSON.stringify(modStates));
+  var p = previewMods();
+  var on = !p[n];
+  if (on) p[n] = 1; else delete p[n];
+  try { sessionStorage.setItem('sleips_preview_mods', JSON.stringify(p)); } catch (e) {}
   updateSupUI();
+  showToast(on ? ('👁 معاينة على المتصفح ده بس: الموديول ' + (AR_ORD[n] || n) + ' مفتوح لك') : ('👁 اتلغت المعاينة: الموديول ' + (AR_ORD[n] || n)));
+}
+
+// الحالة الحقيقية للموديول زي ما الطالب شايفها
+function supState(n) {
+  var s = (MOD_SCHEDULE && MOD_SCHEDULE[n]) || null;
+  var info = s ? schedText(s) : null;
+  var w = moduleWindow(n);
+  var openForStudents;
+  if (w.state === 'none') openForStudents = !!MODULE_UNLOCKED[n];
+  else openForStudents = (w.state === 'open' || w.state === 'ended');
+  return { sched: s, info: info, open: openForStudents, win: w };
+}
+
+function supDatesText(s) {
+  if (!s || !s.start) return 'مفيش تواريخ محفوظة';
+  var p = String(s.start).split('-');
+  var m = Number(p[1]), d = Number(p[2]), days = Number(s.days) || 0;
+  return 'من ' + d + ' ' + (AR_MONTHS[m - 1] || '') + ' · ' + (days > 0 ? days + ' يوم' : 'من غير مدة محددة');
 }
 
 function updateSupUI() {
   [1,2,3,4].forEach(function(n) {
     var card = document.getElementById('sup-mod-'+n);
     var st   = document.getElementById('sup-st-'+n);
+    var dt   = document.getElementById('sup-dt-'+n);
+    var ac   = document.getElementById('sup-ac-'+n);
     if(!card || !st) return;
-    if(modStates[n]) {
-      card.style.borderColor = '#059669';
-      card.style.background  = 'rgba(5,150,105,.15)';
-      st.textContent  = '✅ مفتوح للطلاب';
-      st.style.color  = '#6ee7b7';
+    var x = supState(n);
+    var prev = previewOn(n);
+    var txt, col, emo;
+    if (x.info) {
+      txt = x.info.text;
+      emo = (x.info.cls === 'live') ? '⏳ ' : (x.info.cls === 'done') ? '✅ ' : '🗓 ';
+      col = (x.info.cls === 'live') ? '#6ee7b7' : (x.info.cls === 'done') ? '#94a3b8' : '#FCD34D';
     } else {
-      card.style.borderColor = 'rgba(255,255,255,.15)';
-      card.style.background  = 'rgba(255,255,255,.04)';
-      st.textContent  = '🔒 مغلق';
-      st.style.color  = 'rgba(255,255,255,.35)';
+      txt = x.open ? 'مفتوح' : 'مقفول';
+      emo = x.open ? '✅ ' : '🔒 ';
+      col = x.open ? '#6ee7b7' : 'rgba(255,255,255,.45)';
     }
+    st.textContent = emo + txt;
+    st.style.color = col;
+    if (dt) dt.textContent = supDatesText(x.sched);
+    if (ac) {
+      ac.textContent = (x.open ? 'الطالب بيدخله' : 'الطالب مش بيدخله') + (prev ? ' · 👁 معاينة لك' : '');
+      ac.style.color = x.open ? 'rgba(110,231,183,.85)' : 'rgba(255,255,255,.35)';
+    }
+    card.style.borderColor = prev ? '#D97706' : (x.open ? '#059669' : 'rgba(255,255,255,.15)');
+    card.style.background  = prev ? 'rgba(217,119,6,.12)' : (x.open ? 'rgba(5,150,105,.12)' : 'rgba(255,255,255,.04)');
   });
 }
 
 function closeSup() {
-  try { sessionStorage.removeItem('sleips_sup_preview'); } catch (e) {}
   document.getElementById('sup-panel').style.display = 'none';
-  showToast('✅ تم حفظ إعدادات الموديولات');
+  showToast('✅ اتقفلت اللوحة — أي معاينة فتحتها شغالة على المتصفح ده بس');
 }
 
 // حالة الموديول: 'none' (مفيش تواريخ) أو 'before' / 'open' / 'ended'
@@ -1716,10 +1832,10 @@ function supPreview() {
   try { return sessionStorage.getItem('sleips_sup_preview') === '1'; } catch (e) { return false; }
 }
 function isModuleOpen(n) {
+  if (previewOn(n)) return true;   // 👁 معاينة المشرف على المتصفح ده بس
   var w = moduleWindow(n);
-  if (w.state !== 'none') return w.state === 'open' || w.state === 'ended' || supPreview();
-  var states = JSON.parse(localStorage.getItem('sleips_mod_states') || 'null') || MODULE_UNLOCKED;
-  return !!states[n];
+  if (w.state !== 'none') return w.state === 'open' || w.state === 'ended';
+  return !!MODULE_UNLOCKED[n];
 }
 function moduleLockMessage(n) {
   var w = moduleWindow(n);
@@ -2079,11 +2195,11 @@ function renderScheduleBadges() {
     if (tags) card.insertBefore(b, tags); else card.appendChild(b);
   }
 }
-function loadSchedule() {
+function loadSchedule(cb) {
   fetch(SLEIPS_API + '/schedule')
     .then(function(r) { return r.json(); })
-    .then(function(d) { MOD_SCHEDULE = (d && d.schedule) || {}; renderScheduleBadges(); })
-    .catch(function() { MOD_SCHEDULE = {}; renderScheduleBadges(); });
+    .then(function(d) { MOD_SCHEDULE = (d && d.schedule) || {}; renderScheduleBadges(); if (cb) cb(); })
+    .catch(function() { MOD_SCHEDULE = {}; renderScheduleBadges(); if (cb) cb(); });
 }
 function openSchedule() {
   document.getElementById('sup-panel').style.display = 'none';
@@ -2143,31 +2259,41 @@ window.onload = function() {
       <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;font-family:Cairo;">فتح وإغلاق الموديولات للطلاب</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
-      <div id="sup-mod-1" onclick="toggleMod(1)" style="border-radius:12px;padding:16px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
+      <div id="sup-mod-1" onclick="toggleMod(1)" title="معاينة على المتصفح ده بس" style="border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
         <div style="font-size:22px;margin-bottom:6px;">⚡</div>
         <div style="font-size:13px;font-weight:800;color:#fff;">الموديول الأول</div>
         <div style="font-size:11px;margin-top:4px;font-weight:700;" id="sup-st-1"></div>
+        <div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.6;" id="sup-dt-1"></div>
+        <div style="font-size:10px;margin-top:2px;font-family:Cairo;line-height:1.6;" id="sup-ac-1"></div>
       </div>
-      <div id="sup-mod-2" onclick="toggleMod(2)" style="border-radius:12px;padding:16px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
+      <div id="sup-mod-2" onclick="toggleMod(2)" title="معاينة على المتصفح ده بس" style="border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
         <div style="font-size:22px;margin-bottom:6px;">🧠</div>
         <div style="font-size:13px;font-weight:800;color:#fff;">الموديول الثاني</div>
         <div style="font-size:11px;margin-top:4px;font-weight:700;" id="sup-st-2"></div>
+        <div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.6;" id="sup-dt-2"></div>
+        <div style="font-size:10px;margin-top:2px;font-family:Cairo;line-height:1.6;" id="sup-ac-2"></div>
       </div>
-      <div id="sup-mod-3" onclick="toggleMod(3)" style="border-radius:12px;padding:16px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
+      <div id="sup-mod-3" onclick="toggleMod(3)" title="معاينة على المتصفح ده بس" style="border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
         <div style="font-size:22px;margin-bottom:6px;">🎨</div>
         <div style="font-size:13px;font-weight:800;color:#fff;">الموديول الثالث</div>
         <div style="font-size:11px;margin-top:4px;font-weight:700;" id="sup-st-3"></div>
+        <div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.6;" id="sup-dt-3"></div>
+        <div style="font-size:10px;margin-top:2px;font-family:Cairo;line-height:1.6;" id="sup-ac-3"></div>
       </div>
-      <div id="sup-mod-4" onclick="toggleMod(4)" style="border-radius:12px;padding:16px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
+      <div id="sup-mod-4" onclick="toggleMod(4)" title="معاينة على المتصفح ده بس" style="border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center;border:2px solid;transition:all .2s;">
         <div style="font-size:22px;margin-bottom:6px;">📦</div>
         <div style="font-size:13px;font-weight:800;color:#fff;">الموديول الرابع</div>
         <div style="font-size:11px;margin-top:4px;font-weight:700;" id="sup-st-4"></div>
+        <div style="font-size:10px;margin-top:3px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.6;" id="sup-dt-4"></div>
+        <div style="font-size:10px;margin-top:2px;font-family:Cairo;line-height:1.6;" id="sup-ac-4"></div>
       </div>
     </div>
-    <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:12px;font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-bottom:14px;font-family:Cairo;line-height:1.8;">
-      فتح وإغلاق الموديولات للطلبة بقى تلقائي حسب المواعيد المحفوظة تحت.<br>
-      الدوس على الموديول هنا بيفتحه لك انت للمعاينة بس، ومش بيأثر على الطلبة.
+    <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:12px;font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-bottom:10px;font-family:Cairo;line-height:1.8;">
+      الحالة فوق بتتقرأ من الخادم — نفس اللي الطالب شايفه بالظبط، ومعاها المواعيد المحفوظة.<br>
+      فتح وإغلاق الموديولات للطلبة تلقائي حسب المواعيد.<br>
+      <b style="color:#FCD34D;">الدوس على الموديول هنا 👁 معاينة لك انت على المتصفح ده بس، ومش بيأثر على الطلبة.</b>
     </div>
+    <button onclick="updateSupUI();loadSchedule(updateSupUI)" style="width:100%;padding:9px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.14);border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🔄 تحديث الحالة من الخادم</button>
     
         <button onclick="openSchedule()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#67e8f9;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🗓 مواعيد الموديولات</button>
         <button onclick="openResearch()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#6ee7b7;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">📊 بيانات البحث والتصدير</button>
@@ -2278,7 +2404,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-13-8';
+  var BUILD_VERSION = '2026-12-13-9';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
