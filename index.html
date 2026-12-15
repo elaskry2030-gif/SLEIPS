@@ -1882,7 +1882,6 @@ function tsRender(modNum) {
       var lab = submitted ? { cls: 'ok', text: 'تم التسليم ✅' } : tsLabel(s.state, s.opens_local);
       html += '<div class="ts-sit">';
       html += '<div class="ts-sit-h"><span class="ts-sit-t">' + (sit === 'pre' ? 'الاختبار القبلي' : 'الاختبار البعدي') + '</span><span class="ts-badge ' + lab.cls + '">' + tsEsc(lab.text) + '</span></div>';
-      if (!submitted && s.state === 'closed' && s.opens_local) html += '<div class="ts-when">' + tsEsc(tsWhen(s.opens_local)) + '</div>';
       if (!submitted && s.state === 'ended' && s.ends_local) html += '<div class="ts-when">قفل ' + tsEsc(tsWhen(s.ends_local)) + '</div>';
       var can = items.length > 0 && (s.state === 'open' || submitted);
       html += '<button class="ts-btn' + (can ? '' : ' off') + '"' + (can ? ' onclick="tsOpen(\'' + def.key + '\',\'' + sit + '\')"' : ' disabled') + '>' + (submitted ? 'عرض تسليمي' : (s.state === 'open' ? 'ابدأ الاختبار' : 'مغلق')) + '</button>';
@@ -2821,6 +2820,7 @@ window.onload = function() {
       <div style="font-size:19px;font-weight:800;color:#fff;font-family:Cairo;">نتائج اختبارات المهارات</div>
       <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;font-family:Cairo;line-height:1.7;">الاختبار القبلي والبعدي لكل موديول — عدد التسليمات والدرجات.</div>
     </div>
+    <div style="font-size:11px;color:rgba(255,255,255,.45);font-family:Cairo;text-align:right;margin:0 4px 5px;">مفتاح التصدير (نفس مفتاح «بيانات البحث»)</div>
     <input id="tst-key" class="res-in" type="password" placeholder="مفتاح التصدير..." style="margin-bottom:8px;"
       onkeydown="if(event.key==='Enter')loadTestsResults()">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
@@ -2878,7 +2878,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-15-1';
+  var BUILD_VERSION = '2026-12-15-2';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
