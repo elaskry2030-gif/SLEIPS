@@ -161,8 +161,6 @@ body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);mi
 .grp-ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:22px;}
 .grp-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.5px;}
 .grp-name{font-size:14px;font-weight:800;}
-.grp-cap{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 12px;font-size:11px;font-weight:700;margin-bottom:10px;}
-.grp-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.8;}
 .grp-btn{width:100%;margin-top:14px;padding:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Cairo';transition:all .15s;}
 .grp-btn:hover{background:rgba(255,255,255,.14);}
 
@@ -721,27 +719,19 @@ html,body{overflow-x:hidden;}
       </div>
       <div class="groups-grid" style="margin-top:32px;">
         <div class="grp-card" style="--gc:#0E7490" onclick="askCode('TL')">
-          <div class="grp-h"><div class="grp-ico">👨‍🏫</div><div><div class="grp-label">مجموعة بحثية — GROUP 01</div><div class="grp-name">دعم المعلم الذكي</div></div></div>
-          <div class="grp-cap" style="background:rgba(217,119,6,.2);color:#FCD34D;">🧠 سعة عقلية منخفضة</div>
-          <p class="grp-desc">وكيل يحاكي المعلم — يشرح ويوجّه بأسلوب تربوي رسمي ومنظّم.</p>
+          <div class="grp-h"><div class="grp-ico">1️⃣</div><div><div class="grp-label">مجموعة بحثية — GROUP 01</div><div class="grp-name">المجموعة الأولى</div></div></div>
           <button class="grp-btn">🔐 دخول م١</button>
         </div>
         <div class="grp-card" style="--gc:#0891b2" onclick="askCode('TH')">
-          <div class="grp-h"><div class="grp-ico">👨‍🏫</div><div><div class="grp-label">مجموعة بحثية — GROUP 02</div><div class="grp-name">دعم المعلم الذكي</div></div></div>
-          <div class="grp-cap" style="background:rgba(5,150,105,.2);color:#6ee7b7;">🧠 سعة عقلية مرتفعة</div>
-          <p class="grp-desc">وكيل يحاكي المعلم — يشرح ويوجّه بأسلوب تربوي رسمي ومنظّم.</p>
+          <div class="grp-h"><div class="grp-ico">2️⃣</div><div><div class="grp-label">مجموعة بحثية — GROUP 02</div><div class="grp-name">المجموعة الثانية</div></div></div>
           <button class="grp-btn">🔐 دخول م٢</button>
         </div>
         <div class="grp-card" style="--gc:#7C3AED" onclick="askCode('PL')">
-          <div class="grp-h"><div class="grp-ico">👥</div><div><div class="grp-label">مجموعة بحثية — GROUP 03</div><div class="grp-name">دعم الأقران الذكي</div></div></div>
-          <div class="grp-cap" style="background:rgba(217,119,6,.2);color:#FCD34D;">🧠 سعة عقلية منخفضة</div>
-          <p class="grp-desc">وكيل يحاكي الزميل — يتبادل الأفكار بأسلوب ودود غير رسمي.</p>
+          <div class="grp-h"><div class="grp-ico">3️⃣</div><div><div class="grp-label">مجموعة بحثية — GROUP 03</div><div class="grp-name">المجموعة الثالثة</div></div></div>
           <button class="grp-btn">🔐 دخول م٣</button>
         </div>
         <div class="grp-card" style="--gc:#6d28d9" onclick="askCode('PH')">
-          <div class="grp-h"><div class="grp-ico">👥</div><div><div class="grp-label">مجموعة بحثية — GROUP 04</div><div class="grp-name">دعم الأقران الذكي</div></div></div>
-          <div class="grp-cap" style="background:rgba(5,150,105,.2);color:#6ee7b7;">🧠 سعة عقلية مرتفعة</div>
-          <p class="grp-desc">وكيل يحاكي الزميل — يتبادل الأفكار بأسلوب ودود غير رسمي.</p>
+          <div class="grp-h"><div class="grp-ico">4️⃣</div><div><div class="grp-label">مجموعة بحثية — GROUP 04</div><div class="grp-name">المجموعة الرابعة</div></div></div>
           <button class="grp-btn">🔐 دخول م٤</button>
         </div>
       </div>
@@ -862,17 +852,15 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero" style="--gc-25:rgba(14,116,144,.25)">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م١ — دعم المعلم الذكي</div><div class="tb-sub">سعة عقلية منخفضة</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">المجموعة الأولى</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
     </div>
-    <div class="gp-eye"><span>👨‍🏫 م١ — وكيل المعلم الذكي</span></div>
+    <div class="gp-eye"><span>١ — المجموعة الأولى</span></div>
     <h1 class="gp-h1">مرحباً بك في المجموعة الأولى</h1>
-    <p class="gp-sub">دعم المعلم الذكي — سعة عقلية منخفضة</p>
-    <div class="gp-chips"><div class="gp-chip">👨‍🏫 وكيل المعلم</div><div class="gp-chip">🧠 سعة منخفضة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <p class="gp-sub">مجموعة بحثية — بيئة التعلم الذكية</p>
+    <div class="gp-chips"><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
-      <div class="gp-info-card"><div class="gp-info-ico">👨‍🏫</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل المعلم الذكي</div></div>
-      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">منخفضة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -894,17 +882,15 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م٢ — دعم المعلم الذكي</div><div class="tb-sub">سعة عقلية مرتفعة</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">المجموعة الثانية</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
     </div>
-    <div class="gp-eye"><span>👨‍🏫 م٢ — وكيل المعلم الذكي</span></div>
+    <div class="gp-eye"><span>٢ — المجموعة الثانية</span></div>
     <h1 class="gp-h1">مرحباً بك في المجموعة الثانية</h1>
-    <p class="gp-sub">دعم المعلم الذكي — سعة عقلية مرتفعة</p>
-    <div class="gp-chips"><div class="gp-chip">👨‍🏫 وكيل المعلم</div><div class="gp-chip">🧠 سعة مرتفعة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <p class="gp-sub">مجموعة بحثية — بيئة التعلم الذكية</p>
+    <div class="gp-chips"><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
-      <div class="gp-info-card"><div class="gp-info-ico">👨‍🏫</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل المعلم الذكي</div></div>
-      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">مرتفعة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -926,17 +912,15 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م٣ — دعم الأقران الذكي</div><div class="tb-sub">سعة عقلية منخفضة</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">المجموعة الثالثة</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
     </div>
-    <div class="gp-eye"><span>👥 م٣ — وكيل الأقران الذكي</span></div>
+    <div class="gp-eye"><span>٣ — المجموعة الثالثة</span></div>
     <h1 class="gp-h1">مرحباً بك في المجموعة الثالثة</h1>
-    <p class="gp-sub">دعم الأقران الذكي — سعة عقلية منخفضة</p>
-    <div class="gp-chips"><div class="gp-chip">👥 وكيل الأقران</div><div class="gp-chip">🧠 سعة منخفضة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <p class="gp-sub">مجموعة بحثية — بيئة التعلم الذكية</p>
+    <div class="gp-chips"><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
-      <div class="gp-info-card"><div class="gp-info-ico">👥</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل الأقران الذكي</div></div>
-      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">منخفضة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -958,17 +942,15 @@ html,body{overflow-x:hidden;}
   <div class="gp-hero">
     <div class="topbar" style="position:relative;background:transparent;box-shadow:none;border:none;padding:0 0 20px 0;height:auto;">
       <button class="tb-back" onclick="nav('groups')">← المجموعات</button>
-      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">م٤ — دعم الأقران الذكي</div><div class="tb-sub">سعة عقلية مرتفعة</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
+      <div style="margin-right:12px;flex:1"><div class="tb-brand" style="font-size:14px;">المجموعة الرابعة</div><div class="tb-dept">جامعة المنوفية • كلية التربية النوعية • قسم تكنولوجيا التعليم - برنامج معلم حاسب آلي</div></div>
     </div>
-    <div class="gp-eye"><span>👥 م٤ — وكيل الأقران الذكي</span></div>
+    <div class="gp-eye"><span>٤ — المجموعة الرابعة</span></div>
     <h1 class="gp-h1">مرحباً بك في المجموعة الرابعة</h1>
-    <p class="gp-sub">دعم الأقران الذكي — سعة عقلية مرتفعة</p>
-    <div class="gp-chips"><div class="gp-chip">👥 وكيل الأقران</div><div class="gp-chip">🧠 سعة مرتفعة</div><div class="gp-chip">📦 ٤ موديولات</div></div>
+    <p class="gp-sub">مجموعة بحثية — بيئة التعلم الذكية</p>
+    <div class="gp-chips"><div class="gp-chip">📦 ٤ موديولات</div></div>
   </div>
   <div class="gp-content">
     <div class="gp-info">
-      <div class="gp-info-card"><div class="gp-info-ico">👥</div><div class="gp-info-lbl">نوع الدعم</div><div class="gp-info-val">وكيل الأقران الذكي</div></div>
-      <div class="gp-info-card"><div class="gp-info-ico">🧠</div><div class="gp-info-lbl">السعة العقلية</div><div class="gp-info-val">مرتفعة</div></div>
       <div class="gp-info-card"><div class="gp-info-ico">📦</div><div class="gp-info-lbl">الموديولات</div><div class="gp-info-val">٤ موديولات</div></div>
     </div>
     <div class="mods-title">📚 الموديولات التعليمية</div>
@@ -1034,10 +1016,10 @@ html,body{overflow-x:hidden;}
 // CONFIGURATION
 // ═══════════════════════════════════════════════════════════
 const GC = {
-  TL:{label:'م١',color:'#0E7490',agent:'teacher',cap:'low',icon:'👨‍🏫',name:'وكيل المعلم الذكي',capLabel:'منخفضة'},
-  TH:{label:'م٢',color:'#0891b2',agent:'teacher',cap:'high',icon:'👨‍🏫',name:'وكيل المعلم الذكي',capLabel:'مرتفعة'},
-  PL:{label:'م٣',color:'#7C3AED',agent:'peer',cap:'low',icon:'👥',name:'وكيل الأقران الذكي',capLabel:'منخفضة'},
-  PH:{label:'م٤',color:'#6d28d9',agent:'peer',cap:'high',icon:'👥',name:'وكيل الأقران الذكي',capLabel:'مرتفعة'},
+  TL:{label:'م١',color:'#0E7490',agent:'teacher',cap:'low',icon:'🤖',name:'المجموعة الأولى'},
+  TH:{label:'م٢',color:'#0891b2',agent:'teacher',cap:'high',icon:'🤖',name:'المجموعة الثانية'},
+  PL:{label:'م٣',color:'#7C3AED',agent:'peer',cap:'low',icon:'🤖',name:'المجموعة الثالثة'},
+  PH:{label:'م٤',color:'#6d28d9',agent:'peer',cap:'high',icon:'🤖',name:'المجموعة الرابعة'},
 };
 
 const CODES = {'SLEIPS-M1':'TL','SLEIPS-M2':'TH','SLEIPS-M3':'PL','SLEIPS-M4':'PH'};
@@ -1253,10 +1235,10 @@ function showGroupPage(gid) {
 // ACCESS GATE
 // ═══════════════════════════════════════════════════════════
 const GROUP_NAMES = {
-  TL:'م١ — دعم المعلم الذكي (سعة منخفضة)',
-  TH:'م٢ — دعم المعلم الذكي (سعة مرتفعة)',
-  PL:'م٣ — دعم الأقران الذكي (سعة منخفضة)',
-  PH:'م٤ — دعم الأقران الذكي (سعة مرتفعة)',
+  TL:'المجموعة الأولى',
+  TH:'المجموعة الثانية',
+  PL:'المجموعة الثالثة',
+  PH:'المجموعة الرابعة',
 };
 
 function askCode(gid) {
@@ -1990,8 +1972,6 @@ function tsOpen(testKey, sitting) {
     if (it.prompt) html += '<div class="ts-q-p">' + tsEsc(it.prompt) + '</div>';
     html += '<textarea class="ts-in" id="ts-a' + i + '" maxlength="4000" placeholder="اكتب إجابتك هنا…"' +
       (submitted ? ' readonly' : ' oninput="tsType(' + i + ')"') + '>' + tsEsc(TS_ANSWERS[i] || '') + '</textarea>';
-    var crit = (it.criteria || []).map(function(c) { return '• ' + tsEsc(c.text) + ' <b>(' + c.max + ')</b>'; }).join('<br>');
-    if (crit) html += '<div class="ts-crit"><b>معايير التصحيح:</b><br>' + crit + '</div>';
     html += '</div>';
   });
   html += '<div class="ts-foot"><span class="ts-prog" id="ts-prog"></span>';
@@ -3056,7 +3036,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-15-5';
+  var BUILD_VERSION = '2026-12-15-6';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
