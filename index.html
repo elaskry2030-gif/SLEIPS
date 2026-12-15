@@ -448,6 +448,60 @@ html,body{overflow-x:hidden;}
 #zoom-ov img{max-width:none;width:min(1400px,200vw);background:#fff;border-radius:10px;}
 @media(max-width:860px){.sbody{font-size:15.5px;line-height:2;}.sbody pre.code{font-size:11.5px;}#zoom-ov img{width:260vw;}}
 
+/* ═══ اختبارات المهارات (قبلي/بعدي لكل موديول) ═══ */
+.ts-empty{font-size:12px;color:#94A3B8;font-family:'Cairo';text-align:center;padding:14px 8px;}
+.ts-block{border:1px solid #E2E8F0;border-radius:14px;padding:14px;margin-bottom:12px;background:#F8FAFC;}
+.ts-block:last-child{margin-bottom:0;}
+.ts-block-h{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+.ts-block-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#fff;border:1px solid #E2E8F0;flex-shrink:0;}
+.ts-block-t{font-size:13.5px;font-weight:800;color:#0A1628;font-family:'Cairo';}
+.ts-block-n{font-size:11px;color:#64748B;font-family:'Cairo';margin-top:2px;}
+.ts-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ts-sit{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+.ts-sit-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.ts-sit-t{font-size:12px;font-weight:800;color:#0A1628;font-family:'Cairo';}
+.ts-badge{font-size:10.5px;font-weight:800;border-radius:20px;padding:3px 9px;font-family:'Cairo';white-space:nowrap;}
+.ts-badge.open,.ts-badge.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;}
+.ts-badge.soon{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;}
+.ts-badge.done{background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;}
+.ts-when{font-size:11px;color:#64748B;font-family:'Cairo';line-height:1.7;}
+.ts-btn{background:var(--gc,#0E7490);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:'Cairo';box-shadow:0 4px 14px rgba(14,116,144,.2);}
+.ts-btn.off,.ts-btn:disabled{background:#E2E8F0;color:#94A3B8;box-shadow:none;cursor:default;}
+#test-panel{position:fixed;inset:0;background:rgba(10,22,40,.94);z-index:880;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;backdrop-filter:blur(10px);}
+.ts-wrap{background:#fff;border-radius:18px;max-width:720px;width:100%;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto;}
+.ts-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid #F1F5F9;padding-bottom:12px;margin-bottom:14px;}
+.ts-h1{font-size:16px;font-weight:800;color:#0A1628;font-family:'Cairo';line-height:1.6;}
+.ts-sub{font-size:11.5px;color:#64748B;margin-top:4px;font-family:'Cairo';}
+.ts-x{background:#F1F5F9;border:none;border-radius:9px;width:32px;height:32px;font-size:15px;cursor:pointer;color:#475569;flex-shrink:0;}
+.ts-note{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:11px;padding:10px 12px;font-size:11.5px;color:#475569;font-family:'Cairo';line-height:1.8;margin-bottom:14px;}
+.ts-note.ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857;}
+.ts-q{border:1px solid #E2E8F0;border-radius:12px;padding:13px;margin-bottom:11px;}
+.ts-q-h{font-size:13px;font-weight:800;color:#0A1628;margin-bottom:10px;line-height:1.9;font-family:'Cairo';}
+.ts-q-n{display:inline-flex;width:22px;height:22px;border-radius:7px;background:#0E7490;color:#fff;font-size:11px;align-items:center;justify-content:center;margin-left:7px;font-weight:800;}
+.ts-opt{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1.5px solid #E2E8F0;border-radius:10px;margin-bottom:7px;cursor:pointer;font-size:12.5px;color:#334155;line-height:1.85;font-family:'Cairo';}
+.ts-opt:last-child{margin-bottom:0;}
+.ts-opt input{margin-top:4px;accent-color:#0E7490;flex-shrink:0;}
+.ts-opt.sel{border-color:#0E7490;background:#F0FDFA;}
+.ts-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.ts-prog{font-size:11.5px;color:#64748B;font-family:'Cairo';}
+.ts-msg{font-size:12px;font-family:'Cairo';border-radius:9px;padding:8px 12px;margin-top:10px;line-height:1.7;}
+.ts-msg.ok{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;}
+.ts-msg.err{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;}
+.ts-done{text-align:center;padding:22px 8px;}
+.ts-done-ico{font-size:42px;margin-bottom:10px;}
+.ts-done-t{font-size:17px;font-weight:800;color:#0A1628;font-family:'Cairo';}
+.ts-done-d{font-size:12px;color:#64748B;font-family:'Cairo';line-height:1.9;margin-top:8px;}
+.tst-row{display:grid;grid-template-columns:1.5fr 1.4fr .7fr .9fr 1fr;gap:6px;align-items:center;font-size:11.5px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.04);border-radius:10px;padding:9px 10px;margin-bottom:6px;font-family:'Cairo';}
+.tst-head{background:none;padding:0 10px;margin-bottom:4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.38);}
+.tst-row b{color:#6ee7b7;}
+.tst-empty{font-size:11.5px;color:rgba(255,255,255,.4);font-family:'Cairo';text-align:center;padding:12px;}
+@media(max-width:560px){
+  .ts-row{grid-template-columns:1fr;}
+  .ts-wrap{padding:16px 14px;border-radius:16px;}
+  .tst-row{grid-template-columns:1fr 1fr;font-size:11px;}
+  .tst-head{display:none;}
+}
+
 /* ═══ تعليقات الموديول ═══ */
 .cmt-in{width:100%;min-height:92px;resize:vertical;background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:12px 14px;font-size:14px;font-family:'Cairo';color:#1E293B;line-height:1.85;outline:none;transition:border-color .15s;box-sizing:border-box;}
 .cmt-in:focus{border-color:var(--gc);background:#fff;}
@@ -897,6 +951,7 @@ html,body{overflow-x:hidden;}
       <div id="sb-secs"></div>
       <div class="sb-item" onclick="scrollToSec('mod-ai-tools',this)"><span>🧠</span>أدوات الذكاء الاصطناعي</div>
       <div class="sb-sec">التقييم</div>
+      <div class="sb-item" id="sb-tests-item" onclick="scrollToSec('mod-tests',this)"><span>📝</span>اختبارات المهارات</div>
       <div class="sb-item" onclick="scrollToSec('mod-tasks',this)"><span>✅</span>قائمة مهامي</div>
       <div class="sb-item" onclick="scrollToSec('mod-activities',this)"><span>✏️</span>الأنشطة</div>
       <div class="sb-item" onclick="scrollToSec('mod-submit',this)"><span>📤</span>تسليم النشاط</div>
@@ -1288,6 +1343,12 @@ function renderModuleContent(modNum, gid, data, g) {
   data.objectives.forEach(function(obj) { html += '<li>' + obj + '</li>'; });
   html += '</ol></div>';
 
+  // اختبارات المهارات: قبلي أول الموديول + بعدي في آخر الأسبوع (الحالة من الخادم)
+  html += '<div class="card" id="mod-tests">';
+  html += '<div class="card-head"><div class="card-ico" style="background:#EEF2FF">📝</div><div><div class="card-title">اختبارات مهارات الموديول</div><div class="card-sub">اختبار قبلي أول الموديول، ونفس الاختبار بعدي في آخر الأسبوع</div></div></div>';
+  html += '<div id="ts-body"><div class="ts-empty">جارٍ تحميل حالة الاختبارات…</div></div>';
+  html += '</div>';
+
   // AI Tools (first - before content sections)
   html += '<div class="card" id="mod-ai-tools">';
   html += '<div class="card-head"><div class="card-ico" style="background:linear-gradient(135deg,#0E7490,#06B6D4)">🧠</div><div><div class="card-title">تطبيقات الذكاء الاصطناعي المستخدمة</div><div class="card-sub">استخدمها كأداة تعلم أساسية</div></div></div>';
@@ -1389,6 +1450,9 @@ function renderModuleContent(modNum, gid, data, g) {
     }
     renderComments(modNum, gid);
   })();
+
+  // اختبارات المهارات: تحميل الحالة من الخادم (قبلي/بعدي)
+  tsInit(modNum, gid);
 
   // Render tasks
   renderTasks(modNum, gid, data);
@@ -1716,6 +1780,232 @@ function openTest(kind) {
     return;
   }
   window.open(map[gid], '_blank', 'noopener');
+}
+
+// ═══════════════════════════════════════════════════════════
+// اختبارات المهارات داخل الموقع — قبلي/بعدي لكل موديول
+// كل اختبار معرّف في tests.json (اسمه، الموديول بتاعه، أسئلته) — تُستبدل
+// الأسئلة النهائية من غير تعديل الكود. الحالة والدرجات على الخادم.
+// ═══════════════════════════════════════════════════════════
+var TS_JSON = null, TS_STATE = null, TS_MOD = null, TS_GID = null, TS_TEST = null, TS_SIT = null;
+var TS_ANSWERS = [], TS_BUSY = false;
+var TS_DOW = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+function tsEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function tsLoad() {
+  if (TS_JSON) return Promise.resolve(TS_JSON);
+  return fetch('tests.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r) { if (!r.ok) throw new Error('tests_json'); return r.json(); })
+    .then(function(d) { TS_JSON = d; return d; });
+}
+function tsDefs() {
+  return (TS_JSON && Array.isArray(TS_JSON.tests)) ? TS_JSON.tests : [];
+}
+function tsDefsFor(modNum) {
+  return tsDefs().filter(function(t) { return Number(t.module) === Number(modNum); });
+}
+function tsDef(key) {
+  var all = tsDefs();
+  for (var i = 0; i < all.length; i++) if (all[i].key === key) return all[i];
+  return null;
+}
+function tsDow(local) {
+  var p = String(local).slice(0, 10).split('-');
+  var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+  return TS_DOW[d.getUTCDay()] || '';
+}
+function tsWhen(local) {
+  if (!local) return '';
+  var p = String(local).slice(0, 10).split('-');
+  return tsDow(local) + ' ' + Number(p[2]) + ' ' + AR_MONTHS[Number(p[1]) - 1] + ' — ' + String(local).slice(11, 16);
+}
+function tsLabel(state, opensLocal) {
+  if (state === 'open') return { cls: 'open', text: 'مفتوح الآن' };
+  if (state === 'closed') return { cls: 'soon', text: opensLocal ? 'يفتح ' + tsWhen(opensLocal) : 'لم يفتح بعد' };
+  if (state === 'ended') return { cls: 'done', text: 'انتهى' };
+  if (state === 'nodate') return { cls: 'done', text: 'لم تُحدَّد مواعيد الموديول' };
+  return { cls: 'done', text: '—' };
+}
+function tsName() { return (sessionStorage.getItem('sleips_student_name') || '').trim(); }
+
+function tsInit(modNum, gid) {
+  TS_MOD = modNum; TS_GID = gid; TS_STATE = null;
+  var box = document.getElementById('ts-body');
+  if (box) box.innerHTML = '<div class="ts-empty">جارٍ تحميل حالة الاختبارات…</div>';
+  tsLoad()
+    .then(function() {
+      if (!tsDefsFor(modNum).length) { tsHide(); return; }
+      return tsFetchState(modNum).then(function() { tsRender(modNum); });
+    })
+    .catch(function() {
+      var b = document.getElementById('ts-body');
+      if (b) b.innerHTML = '<div class="ts-empty">⚠️ تعذّر تحميل الاختبارات — تحقق من الإنترنت ثم أعد فتح الموديول.</div>';
+    });
+}
+// موديول من غير اختبارات: يتشال الكارت وعنصر القائمة الجانبية
+function tsHide() {
+  var card = document.getElementById('mod-tests');
+  if (card) card.style.display = 'none';
+  var sb = document.getElementById('sb-tests-item');
+  if (sb) sb.style.display = 'none';
+}
+function tsFetchState(modNum) {
+  return cmtToken().then(function(tok) {
+    if (!tok) return null;
+    var q = SLEIPS_API + '/tests/state?module=' + encodeURIComponent(modNum) + '&name=' + encodeURIComponent(tsName());
+    return fetch(q, { headers: { 'Authorization': 'Bearer ' + tok } })
+      .then(function(r) {
+        if (r.status === 401) { sessionStorage.removeItem('sleips_session'); return null; }
+        return r.json();
+      })
+      .then(function(d) { if (d && d.sittings) TS_STATE = d; return d; })
+      .catch(function() { return null; });
+  });
+}
+function tsRender(modNum) {
+  var box = document.getElementById('ts-body');
+  if (!box) return;
+  var defs = tsDefsFor(modNum);
+  if (!defs.length) { tsHide(); return; }
+  var html = '';
+  defs.forEach(function(def) {
+    var items = def.items || [];
+    var st = (TS_STATE && TS_STATE.sittings && TS_STATE.sittings[def.key]) || {};
+    html += '<div class="ts-block">';
+    html += '<div class="ts-block-h"><div class="ts-block-ico">' + tsEsc(def.icon || '📝') + '</div><div><div class="ts-block-t">' + tsEsc(def.title || def.key) + '</div><div class="ts-block-n">' + (items.length ? items.length + ' أسئلة اختيار من متعدد' : 'لسه مفيش أسئلة') + '</div></div></div>';
+    html += '<div class="ts-row">';
+    ['pre', 'post'].forEach(function(sit) {
+      var s = st[sit] || {};
+      var submitted = !!s.submitted;
+      var lab = submitted ? { cls: 'ok', text: 'تم التسليم ✅' } : tsLabel(s.state, s.opens_local);
+      html += '<div class="ts-sit">';
+      html += '<div class="ts-sit-h"><span class="ts-sit-t">' + (sit === 'pre' ? 'الاختبار القبلي' : 'الاختبار البعدي') + '</span><span class="ts-badge ' + lab.cls + '">' + tsEsc(lab.text) + '</span></div>';
+      if (!submitted && s.state === 'closed' && s.opens_local) html += '<div class="ts-when">' + tsEsc(tsWhen(s.opens_local)) + '</div>';
+      if (!submitted && s.state === 'ended' && s.ends_local) html += '<div class="ts-when">قفل ' + tsEsc(tsWhen(s.ends_local)) + '</div>';
+      var can = items.length > 0 && (s.state === 'open' || submitted);
+      html += '<button class="ts-btn' + (can ? '' : ' off') + '"' + (can ? ' onclick="tsOpen(\'' + def.key + '\',\'' + sit + '\')"' : ' disabled') + '>' + (submitted ? 'عرض تسليمي' : (s.state === 'open' ? 'ابدأ الاختبار' : 'مغلق')) + '</button>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+  box.innerHTML = html;
+}
+function tsOpen(testKey, sitting) {
+  if (!TS_JSON || !TS_MOD) return;
+  var def = tsDef(testKey);
+  if (!def) return;
+  var items = def.items || [];
+  if (!items.length) { showToast('لم تُضف أسئلة هذا الاختبار بعد'); return; }
+  TS_TEST = testKey; TS_SIT = sitting;
+  var st = (TS_STATE && TS_STATE.sittings && TS_STATE.sittings[testKey] && TS_STATE.sittings[testKey][sitting]) || {};
+  var submitted = !!st.submitted;
+  TS_ANSWERS = submitted && Array.isArray(st.answers) ? st.answers.slice() : [];
+  var html = '';
+  html += '<div class="ts-head"><div><div class="ts-h1">' + tsEsc(def.icon || '') + ' ' + tsEsc(def.title || '') + '</div>';
+  html += '<div class="ts-sub">الموديول ' + ['', 'الأول', 'الثاني', 'الثالث', 'الرابع'][TS_MOD] + ' • ' + (sitting === 'pre' ? 'اختبار قبلي' : 'اختبار بعدي') + ' • ' + items.length + ' أسئلة</div></div>';
+  html += '<button class="ts-x" onclick="tsClose()" aria-label="إغلاق">✕</button></div>';
+  html += submitted
+    ? '<div class="ts-note ok">✅ تم تسليم هذا الاختبار. متقدرش تسلمه تاني — دي إجاباتك زي ما سلمتها.</div>'
+    : '<div class="ts-note">اقرأ كل سؤال واختر إجابة واحدة. لازم تجاوب على كل الأسئلة قبل التسليم.</div>';
+  if (!submitted && tsName().length < 3) {
+    html += '<div style="margin-bottom:12px;"><label class="cmt-lbl">اسمك (كما في كشف الطلاب)</label><input id="ts-name" class="cmt-name-in" type="text" maxlength="80" placeholder="اكتب اسمك أولاً"></div>';
+  }
+  items.forEach(function(it, i) {
+    html += '<div class="ts-q"><div class="ts-q-h"><span class="ts-q-n">' + (i + 1) + '</span>' + tsEsc(it.q) + '</div>';
+    (it.options || []).forEach(function(op, j) {
+      var sel = submitted && Number(TS_ANSWERS[i]) === j;
+      html += '<label class="ts-opt' + (sel ? ' sel' : '') + '"><input type="radio" name="tsq' + i + '" value="' + j + '"' + (sel ? ' checked disabled' : '') + (submitted ? '' : ' onchange="tsPick(' + i + ',' + j + ')"') + '><span>' + tsEsc(op) + '</span></label>';
+    });
+    html += '</div>';
+  });
+  html += '<div class="ts-foot"><span class="ts-prog" id="ts-prog"></span>';
+  html += submitted ? '<button class="ts-btn" onclick="tsClose()">إغلاق</button>' : '<button class="ts-btn" id="ts-submit" onclick="tsSubmit()">تسليم الاختبار</button>';
+  html += '</div><div id="ts-msg" class="ts-msg" style="display:none;"></div>';
+  document.getElementById('ts-wrap').innerHTML = html;
+  document.getElementById('test-panel').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  tsProgress(items.length);
+}
+function tsPick(i, j) {
+  TS_ANSWERS[i] = j;
+  var qs = document.querySelectorAll('.ts-q');
+  var q = qs[i];
+  if (q) {
+    var opts = q.querySelectorAll('.ts-opt');
+    for (var k = 0; k < opts.length; k++) opts[k].classList.toggle('sel', k === j);
+  }
+  var def = tsDef(TS_TEST);
+  tsProgress((def && def.items) ? def.items.length : 0);
+}
+function tsProgress(total) {
+  var el = document.getElementById('ts-prog');
+  if (!el) return;
+  var done = 0;
+  for (var i = 0; i < total; i++) if (TS_ANSWERS[i] != null) done++;
+  el.textContent = 'جاوبت ' + done + ' من ' + total;
+}
+function tsMsg(t, ok) {
+  var m = document.getElementById('ts-msg');
+  if (!m) return;
+  m.textContent = t;
+  m.className = 'ts-msg ' + (ok ? 'ok' : 'err');
+  m.style.display = 'block';
+}
+function tsClose() {
+  document.getElementById('test-panel').style.display = 'none';
+  document.body.style.overflow = '';
+}
+async function tsSubmit() {
+  if (TS_BUSY) return;
+  var def = tsDef(TS_TEST);
+  var items = (def && def.items) ? def.items : [];
+  var name = tsName();
+  var nameEl = document.getElementById('ts-name');
+  if (name.length < 3 && nameEl) name = nameEl.value.trim().replace(/\s+/g, ' ');
+  if (name.length < 3) { tsMsg('اكتب اسمك أولاً (كما في كشف الطلاب)', false); if (nameEl) nameEl.focus(); return; }
+  var missing = [];
+  for (var i = 0; i < items.length; i++) if (TS_ANSWERS[i] == null) missing.push(i + 1);
+  if (missing.length) { tsMsg('لسه فيه أسئلة من غير إجابة: ' + missing.join('، '), false); return; }
+  var score = 0;
+  for (var k = 0; k < items.length; k++) if (Number(items[k].correct) === Number(TS_ANSWERS[k])) score++;
+  var tok = await cmtToken();
+  if (!tok) { tsMsg('تعذّر التحقق من مجموعتك — أعد الدخول بكود المجموعة', false); return; }
+  TS_BUSY = true;
+  var btn = document.getElementById('ts-submit');
+  if (btn) { btn.disabled = true; btn.textContent = '… جارٍ التسليم'; }
+  try {
+    var res = await fetch(SLEIPS_API + '/tests/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ module_num: TS_MOD, test: TS_TEST, sitting: TS_SIT, student_name: name, answers: TS_ANSWERS, score: score, total: items.length, qset: (TS_JSON && TS_JSON.v) || '' })
+    });
+    var d = await res.json().catch(function() { return {}; });
+    if (!res.ok && !(d && d.already)) {
+      var msg = 'تعذّر تسليم الاختبار — حاول مرة أخرى';
+      if (res.status === 401) { sessionStorage.removeItem('sleips_session'); msg = 'انتهت الجلسة — أعد تحميل الصفحة'; }
+      if (d && d.error === 'window_closed') msg = 'الاختبار مش مفتوح دلوقتي — أعد تحميل الصفحة';
+      if (d && d.error === 'name_required') msg = 'اكتب اسمك أولاً (كما في كشف الطلاب)';
+      tsMsg(msg, false);
+      return;
+    }
+    sessionStorage.setItem('sleips_student_name', name);
+    tsFetchState(TS_MOD).then(function() { tsRender(TS_MOD); });
+    tsDone();
+  } catch (e) {
+    tsMsg('تعذّر الاتصال بالخادم — تحقق من الإنترنت', false);
+  } finally {
+    TS_BUSY = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'تسليم الاختبار'; }
+  }
+}
+function tsDone() {
+  var def = tsDef(TS_TEST) || {};
+  var html = '<div class="ts-head"><div><div class="ts-h1">' + tsEsc(def.icon || '') + ' ' + tsEsc(def.title || '') + '</div><div class="ts-sub">' + (TS_SIT === 'pre' ? 'اختبار قبلي' : 'اختبار بعدي') + '</div></div><button class="ts-x" onclick="tsClose()" aria-label="إغلاق">✕</button></div>';
+  html += '<div class="ts-done"><div class="ts-done-ico">✅</div><div class="ts-done-t">تم تسليم اختبارك</div><div class="ts-done-d">إجاباتك اتسجلت. الاختبار ده بيتسلم مرة واحدة بس، ومتقدرش تعيده.</div></div>';
+  html += '<button class="ts-btn" style="width:100%;margin-top:16px;" onclick="tsClose()">إغلاق</button>';
+  document.getElementById('ts-wrap').innerHTML = html;
 }
 
 // ═══ SUPERVISOR SYSTEM ═══════════════════════════════════
@@ -2244,11 +2534,148 @@ function saveSchedule() {
 if (document.readyState === 'complete') { setTimeout(loadSchedule, 400); }
 else { window.addEventListener('load', function() { setTimeout(loadSchedule, 400); }); }
 
+// ═══════════════════════════════════════════════════════════
+// نتائج اختبارات المهارات — شاشة المشرف (عدد التسليمات والدرجات + CSV)
+// الاختبارات المتاحة لكل موديول بتُقرأ من tests.json نفسه.
+// ═══════════════════════════════════════════════════════════
+function openTestsResults() {
+  document.getElementById('sup-panel').style.display = 'none';
+  document.getElementById('tests-res-panel').style.display = 'flex';
+  document.getElementById('tst-msg').style.display = 'none';
+  var k = sessionStorage.getItem('sleips_export_key') || '';
+  if (k) document.getElementById('tst-key').value = k;
+  tsLoad().then(function() { tstFillTests(); if (k) loadTestsResults(); })
+    .catch(function() { tstMsg('تعذّر تحميل قائمة الاختبارات', false); });
+}
+function closeTestsResults() {
+  document.getElementById('tests-res-panel').style.display = 'none';
+  document.getElementById('sup-panel').style.display = 'flex';
+}
+// تعبئة قائمة الاختبارات بالاختبارات الخاصة بالموديول المختار
+function tstFillTests() {
+  var mod = Number(document.getElementById('tst-mod').value);
+  var sel = document.getElementById('tst-test');
+  var defs = tsDefsFor(mod);
+  var keep = sel.value;
+  sel.innerHTML = defs.length
+    ? defs.map(function(d) { return '<option value="' + tsEsc(d.key) + '">' + tsEsc(d.title || d.key) + '</option>'; }).join('')
+    : '<option value="">— لا يوجد اختبار لهذا الموديول —</option>';
+  if (defs.length) {
+    var has = defs.some(function(d) { return d.key === keep; });
+    sel.value = has ? keep : defs[0].key;
+  }
+  sel.disabled = !defs.length;
+  var qs = document.getElementById('tst-qset');
+  if (qs) {
+    qs.textContent = (TS_JSON && TS_JSON.v ? 'نسخة الأسئلة: ' + TS_JSON.v : '') +
+      (TS_JSON && TS_JSON.placeholder ? ' — أسئلة مؤقتة (بديل)' : '');
+  }
+}
+function tstKey() { return document.getElementById('tst-key').value.trim(); }
+function tstMsg(t, ok) {
+  var m = document.getElementById('tst-msg');
+  m.textContent = t; m.style.display = 'block';
+  m.style.background = ok ? 'rgba(5,150,105,.18)' : 'rgba(220,38,38,.15)';
+  m.style.color = ok ? '#6ee7b7' : '#fca5a5';
+}
+function tstQuery() {
+  return 'key=' + encodeURIComponent(tstKey()) +
+    '&module=' + encodeURIComponent(document.getElementById('tst-mod').value) +
+    '&test=' + encodeURIComponent(document.getElementById('tst-test').value);
+}
+function loadTestsResults() {
+  if (!tstKey()) { tstMsg('أدخل مفتاح التصدير أولاً', false); return; }
+  if (!document.getElementById('tst-test').value) { tstMsg('الموديول ده مفيش له اختبارات', false); return; }
+  sessionStorage.setItem('sleips_export_key', tstKey());
+  document.getElementById('tst-msg').style.display = 'none';
+  fetch(SLEIPS_API + '/tests/results?' + tstQuery())
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (!d || d.error) { tstMsg(d && d.error === 'forbidden' ? 'مفتاح التصدير غير صحيح' : 'تعذّر جلب النتائج', false); return; }
+      renderTestsResults(d);
+    })
+    .catch(function() { tstMsg('تعذّر الاتصال بالخادم', false); });
+}
+function renderTestsResults(d) {
+  var c = d.counts || {};
+  document.getElementById('tst-total').textContent = c.total || 0;
+  document.getElementById('tst-pre').textContent = c.pre || 0;
+  document.getElementById('tst-post').textContent = c.post || 0;
+  document.getElementById('tst-avg').textContent = (d.avg || 0) + (d.total_questions ? ' / ' + d.total_questions : '');
+  var rows = (d.items || []);
+  var html = '<div class="tst-row tst-head"><span>الطالب</span><span>المجموعة</span><span>النوع</span><span>الدرجة</span><span>الوقت</span></div>';
+  if (!rows.length) html += '<div class="tst-empty">مفيش تسليمات لسه في الموديول ده.</div>';
+  rows.forEach(function(r) {
+    var gname = (RES_COND[r.group_id] ? RES_COND[r.group_id][0] + ' · ' + RES_COND[r.group_id][1] : r.group_id);
+    html += '<div class="tst-row">' +
+      '<span>' + tsEsc(r.student_name) + '</span>' +
+      '<span>' + tsEsc(gname) + '</span>' +
+      '<span>' + (r.sitting === 'pre' ? 'قبلي' : 'بعدي') + '</span>' +
+      '<span><b>' + (r.score == null ? '—' : r.score) + '</b> / ' + (r.total || d.total_questions || '—') + '</span>' +
+      '<span>' + tsEsc(String(r.ts_local || '').slice(5, 16)) + '</span>' +
+      '</div>';
+  });
+  document.getElementById('tst-body').innerHTML = html;
+  var bg = (d.by_group || []).filter(function(g) { return g.pre || g.post; });
+  document.getElementById('tst-groups').innerHTML = bg.length ? bg.map(function(g) {
+    return '<div class="res-grow"><span class="gname">' + tsEsc(RES_GROUP_NAMES[g.group_id] || g.group_id) + '</span>' +
+      '<span class="num">' + g.pre + '</span><span class="num">' + g.post + '</span>' +
+      '<span class="num">' + g.avg_pre + '</span><span class="num">' + g.avg_post + '</span></div>';
+  }).join('') : '<div class="tst-empty">—</div>';
+}
+function downloadTestsCSV() {
+  if (!tstKey()) { tstMsg('أدخل مفتاح التصدير أولاً', false); return; }
+  if (!document.getElementById('tst-test').value) { tstMsg('الموديول ده مفيش له اختبارات', false); return; }
+  window.open(SLEIPS_API + '/tests/export?' + tstQuery(), '_blank');
+}
+
+var _tstPurgeArm = 0, _tstPurgeTimer = null;
+function tstPurge() {
+  var btn = document.getElementById('tst-purge');
+  if (!tstKey()) { tstMsg('أدخل مفتاح التصدير أولاً', false); return; }
+  var mod = document.getElementById('tst-mod').value;
+  var test = document.getElementById('tst-test').value;
+  if (!_tstPurgeArm) {
+    _tstPurgeArm = 1;
+    btn.textContent = '⚠️ اضغط مرة أخرى للتأكيد — هيتم مسح نتائج الموديول ' + mod + ' (' + (test === 'ct' ? 'التفكير الحوسبي' : 'هندسة الأوامر') + ')';
+    btn.style.background = 'rgba(220,38,38,.4)';
+    _tstPurgeTimer = setTimeout(function() {
+      if (_tstPurgeArm === 1) { _tstPurgeArm = 0; btn.textContent = '🗑 مسح نتائج الموديول والاختبار المختارين'; btn.style.background = 'rgba(220,38,38,.15)'; }
+    }, 6000);
+    return;
+  }
+  _tstPurgeArm = 0;
+  if (_tstPurgeTimer) clearTimeout(_tstPurgeTimer);
+  btn.disabled = true;
+  btn.textContent = '… جارٍ المسح';
+  fetch(SLEIPS_API + '/tests/purge?' + tstQuery(), { method: 'POST' })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      btn.disabled = false;
+      btn.textContent = '🗑 مسح نتائج الموديول والاختبار المختارين';
+      btn.style.background = 'rgba(220,38,38,.15)';
+      if (!d || d.error) { tstMsg(d && d.error === 'forbidden' ? 'مفتاح التصدير غير صحيح' : 'تعذّر المسح', false); return; }
+      loadTestsResults();
+      tstMsg('تم مسح ' + (d.deleted || 0) + ' تسليم.', true);
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = '🗑 مسح نتائج الموديول والاختبار المختارين';
+      btn.style.background = 'rgba(220,38,38,.15)';
+      tstMsg('تعذّر الاتصال بالخادم', false);
+    });
+}
+
 // Init
 window.onload = function() {
   nav('home');
 };
 </script>
+
+<!-- STUDENT TEST PANEL (اختبارات المهارات) -->
+<div id="test-panel" role="dialog" aria-modal="true" aria-label="اختبار المهارات">
+  <div class="ts-wrap" id="ts-wrap"></div>
+</div>
 
 <!-- SUPERVISOR PANEL -->
 <div id="sup-panel" style="display:none;position:fixed;inset:0;background:rgba(10,22,40,.97);z-index:800;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px);">
@@ -2297,6 +2724,7 @@ window.onload = function() {
     
         <button onclick="openSchedule()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#67e8f9;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🗓 مواعيد الموديولات</button>
         <button onclick="openResearch()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#6ee7b7;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">📊 بيانات البحث والتصدير</button>
+        <button onclick="openTestsResults()" style="width:100%;padding:12px;background:rgba(6,182,212,.15);color:#67e8f9;border:1px solid rgba(6,182,212,.35);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🧪 نتائج اختبارات المهارات</button>
         <button onclick="closeSup()" style="width:100%;padding:12px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;">✓ حفظ وإغلاق</button>
   </div>
 </div>
@@ -2385,6 +2813,52 @@ window.onload = function() {
   </div>
 </div>
 
+<!-- TESTS RESULTS PANEL (لوحة المشرف) -->
+<div id="tests-res-panel" style="display:none;position:fixed;inset:0;background:rgba(10,22,40,.97);z-index:860;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(14px);">
+  <div class="res-wrap">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:38px;margin-bottom:6px;">🧪</div>
+      <div style="font-size:19px;font-weight:800;color:#fff;font-family:Cairo;">نتائج اختبارات المهارات</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:6px;font-family:Cairo;line-height:1.7;">الاختبار القبلي والبعدي لكل موديول — عدد التسليمات والدرجات.</div>
+    </div>
+    <input id="tst-key" class="res-in" type="password" placeholder="مفتاح التصدير..." style="margin-bottom:8px;"
+      onkeydown="if(event.key==='Enter')loadTestsResults()">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <select id="tst-mod" class="res-in" style="font-size:12px;padding:9px;" onchange="tstFillTests();loadTestsResults()">
+        <option value="1">الموديول الأول</option>
+        <option value="2">الموديول الثاني</option>
+        <option value="3">الموديول الثالث</option>
+        <option value="4">الموديول الرابع</option>
+      </select>
+      <select id="tst-test" class="res-in" style="font-size:12px;padding:9px;" onchange="loadTestsResults()">
+        <option value="">—</option>
+      </select>
+    </div>
+    <div id="tst-msg" style="display:none;background:rgba(220,38,38,.15);color:#fca5a5;border-radius:8px;padding:8px;font-size:12px;margin-bottom:10px;font-family:Cairo;"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+      <div class="res-tile"><b id="tst-total">—</b><span>تسليم</span></div>
+      <div class="res-tile"><b id="tst-pre">—</b><span>قبلي</span></div>
+      <div class="res-tile"><b id="tst-post">—</b><span>بعدي</span></div>
+      <div class="res-tile"><b id="tst-avg" style="font-size:16px;">—</b><span>متوسط الدرجة</span></div>
+    </div>
+    <div id="tst-qset" style="font-size:10.5px;color:rgba(255,255,255,.35);font-family:Cairo;text-align:center;margin-top:8px;"></div>
+    <div class="res-sec">
+      <div class="res-sec-h">👥 حسب المجموعة</div>
+      <div class="res-grow res-ghead"><span>المجموعة</span><span class="num">قبلي</span><span class="num">بعدي</span><span class="num">متوسط قبلي</span><span class="num">متوسط بعدي</span></div>
+      <div id="tst-groups"></div>
+    </div>
+    <div class="res-sec">
+      <div class="res-sec-h">📋 التسليمات</div>
+      <div id="tst-body" style="max-height:340px;overflow:auto;"></div>
+    </div>
+    <button onclick="downloadTestsCSV()" style="width:100%;padding:13px;background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Cairo;margin-top:16px;margin-bottom:8px;">⬇️ تحميل النتائج CSV</button>
+    <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:Cairo;line-height:1.7;margin-bottom:14px;text-align:center;">الملف فيه كل تسليمات الموديول والاختبار المختارين: الاسم، المجموعة، النوع، الدرجة، الوقت، والإجابات.</div>
+    <button onclick="loadTestsResults()" style="width:100%;padding:12px;background:rgba(255,255,255,.08);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🔄 تحديث</button>
+    <button id="tst-purge" onclick="tstPurge()" style="width:100%;padding:13px;background:rgba(220,38,38,.15);color:#fca5a5;border:1px solid rgba(220,38,38,.4);border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:Cairo;margin-bottom:10px;">🗑 مسح نتائج الموديول والاختبار المختارين</button>
+    <button onclick="closeTestsResults()" style="width:100%;padding:12px;background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);border-radius:10px;font-size:13px;cursor:pointer;font-family:Cairo;">← رجوع للوحة المشرف</button>
+  </div>
+</div>
+
 <!-- SUPERVISOR GATE -->
 <div id="sup-gate" style="display:none;position:fixed;inset:0;background:rgba(10,22,40,.97);z-index:900;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px);">
   <div style="background:#132338;border:1px solid rgba(217,119,6,.3);border-radius:22px;padding:36px 28px;max-width:400px;width:100%;text-align:center;">
@@ -2404,7 +2878,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-13-9';
+  var BUILD_VERSION = '2026-12-15-1';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
