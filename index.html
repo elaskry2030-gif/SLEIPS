@@ -495,8 +495,10 @@ html,body{overflow-x:hidden;}
 .tst-head{background:none;padding:0 10px;margin-bottom:4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.38);}
 .tst-row b{color:#6ee7b7;}
 .tst-empty{font-size:11.5px;color:rgba(255,255,255,.4);font-family:'Cairo';text-align:center;padding:12px;}
+.guide-tests-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 @media(max-width:560px){
-  .ts-row{grid-template-columns:1fr;}
+  .guide-tests-grid{grid-template-columns:1fr;}
+  .ts-row{grid-template-columns:1fr;
   .ts-wrap{padding:16px 14px;border-radius:16px;}
   .tst-row{grid-template-columns:1fr 1fr;font-size:11px;}
   .tst-head{display:none;}
@@ -759,6 +761,38 @@ html,body{overflow-x:hidden;}
       </div>
       <div style="margin-top:22px;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);border-right:4px solid #D97706;border-radius:12px;padding:16px 18px;font-size:13px;color:#FCD34D;line-height:1.9;font-weight:700;">
         ⚠️ محادثاتك مع المساعد تُسجَّل لأغراض البحث العلمي فقط، ولا تُستخدم في تقييمك.
+      </div>
+    </div>
+  </div>
+  <div class="sec" id="guide-tests">
+    <div class="sec-wrap">
+      <div class="sec-label">📝 اختبارات المهارات</div>
+      <h2 class="sec-h2">اختبار قبلي واختبار بعدي جوه كل موديول</h2>
+      <p class="sec-p">كل موديول له اختبار مهارات مرتبط بموضوعه، وبيتفتح مرتين بس: مرة قبل ما تذاكر (قبلي)، ومرة في آخر أسبوع الموديول (بعدي).</p>
+      <div class="about-card">
+        <div class="guide-tests-grid">
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;">
+            <div style="font-size:20px;margin-bottom:6px;">⚡</div>
+            <div style="font-size:13px;font-weight:800;color:#fff;">الموديول الأول</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.9;margin-top:4px;">اختبار مهارات هندسة الأوامر</div>
+          </div>
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;">
+            <div style="font-size:20px;margin-bottom:6px;">🧠</div>
+            <div style="font-size:13px;font-weight:800;color:#fff;">الموديول الثاني</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.9;margin-top:4px;">اختبار مهارات التفكير الحوسبي</div>
+          </div>
+        </div>
+        <div style="margin-top:18px;font-size:13px;color:rgba(255,255,255,.8);line-height:2.1;">
+          <div>🕒 <b style="color:#67e8f9;">القبلي</b> بيفتح أول ما الموديول يفتح.</div>
+          <div>🕒 <b style="color:#67e8f9;">البعدي</b> بيفتح في آخر أسبوع الموديول — من الأربع ٦ مساءً لحد آخر الخميس.</div>
+          <div>📅 مواعيد الفتح والقفل بتظهر جوه كارت الاختبار في صفحة الموديول، ولو لسه مش مفتوح هتلاقي مكتوب «يفتح …».</div>
+          <div>1️⃣ الاختبار بيتسلّم <b>مرة واحدة بس</b> — بعد التسليم متقدرش تعيده، وهتشوف «تم التسليم» بس.</div>
+          <div>🔬 مفيش درجة بتظهرلك، لا في القبلي ولا في البعدي: إجاباتك بتتسجل لأغراض البحث العلمي فقط.</div>
+          <div>✅ الأفضل تحل القبلي <b>قبل</b> ما تذاكر الموديول — كده نتيجتك بتعكس مستواك الحقيقي قبل التعلم.</div>
+        </div>
+        <div style="margin-top:18px;">
+          <button onclick="nav('groups')" style="background:linear-gradient(135deg,#0E7490,#06B6D4);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Cairo';">👥 روح لصفحة مجموعتك</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1915,7 +1949,7 @@ function tsOpen(testKey, sitting) {
     html += '<div class="ts-q"><div class="ts-q-h"><span class="ts-q-n">' + (i + 1) + '</span>' + tsEsc(it.q) + '</div>';
     (it.options || []).forEach(function(op, j) {
       var sel = submitted && Number(TS_ANSWERS[i]) === j;
-      html += '<label class="ts-opt' + (sel ? ' sel' : '') + '"><input type="radio" name="tsq' + i + '" value="' + j + '"' + (sel ? ' checked disabled' : '') + (submitted ? '' : ' onchange="tsPick(' + i + ',' + j + ')"') + '><span>' + tsEsc(op) + '</span></label>';
+      html += '<label class="ts-opt' + (sel ? ' sel' : '') + '"><input type="radio" name="tsq' + i + '" value="' + j + '"' + (sel ? ' checked' : '') + (submitted ? ' disabled' : ' onchange="tsPick(' + i + ',' + j + ')"') + '><span>' + tsEsc(op) + '</span></label>';
     });
     html += '</div>';
   });
@@ -2878,7 +2912,7 @@ window.onload = function() {
 <script>
 // فحص نسخة الموقع: لو فيه نشر أحدث، الصفحة تعمل تحديث مرة واحدة برقم النسخة الجديدة
 (function() {
-  var BUILD_VERSION = '2026-12-15-2';
+  var BUILD_VERSION = '2026-12-15-3';
   function checkVersion() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
